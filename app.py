@@ -69,6 +69,9 @@ NO_CACHE_HEADERS = {
 
 
 def _get_or_create_secret() -> bytes:
+    env_secret = os.environ.get("AAROGYA_SESSION_SECRET", "").strip()
+    if env_secret:
+        return env_secret.encode("utf-8")
     secret_file = BASE_DIR / "storage" / ".session_secret"
     secret_file.parent.mkdir(parents=True, exist_ok=True)
     if secret_file.exists():
@@ -79,6 +82,31 @@ def _get_or_create_secret() -> bytes:
 
 
 APP_SECRET = _get_or_create_secret()
+
+
+def _is_https_request(request: Request | None = None) -> bool:
+    if os.environ.get("AAROGYA_FORCE_HTTPS", "").strip().lower() in {"1", "true", "yes"}:
+        return True
+    if request is None:
+        return False
+    xf_proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+    if xf_proto == "https":
+        return True
+    if xf_proto == "http":
+        return False
+    return request.url.scheme.lower() == "https"
+
+
+def _get_public_origin(request: Request) -> str:
+    explicit = os.environ.get("AAROGYA_PUBLIC_BASE_URL", "").strip().rstrip("/")
+    if explicit:
+        return explicit
+    scheme = "https" if _is_https_request(request) else request.url.scheme
+    xf_host = request.headers.get("x-forwarded-host", "").split(",")[0].strip()
+    host = xf_host or request.headers.get("host", "").strip()
+    if host:
+        return f"{scheme}://{host}"
+    return str(request.base_url).rstrip("/")
 
 
 def _sign_session(payload: dict[str, Any]) -> str:
@@ -105,7 +133,7 @@ def _verify_session(token: str | None) -> dict[str, Any] | None:
         return None
 
 
-def _set_session_cookie(response: Response, user_row: Any) -> None:
+def _set_session_cookie(response: Response, user_row: Any, request: Request | None = None) -> None:
     exp = (datetime.now(timezone.utc) + timedelta(hours=SESSION_TTL_HOURS)).isoformat()
     token = _sign_session(
         {
@@ -120,6 +148,7 @@ def _set_session_cookie(response: Response, user_row: Any) -> None:
         value=token,
         httponly=True,
         samesite="lax",
+        secure=_is_https_request(request),
         max_age=SESSION_TTL_HOURS * 3600,
         path="/",
     )
@@ -439,7 +468,7 @@ def on_startup() -> None:
 # Authentication Endpoints
 # ============================================================================
 @app.post("/api/auth/doctor/login")
-def doctor_login(payload: LoginPayload, response: Response) -> dict[str, Any]:
+def doctor_login(payload: LoginPayload, response: Response, request: Request) -> dict[str, Any]:
     ident = payload.identifier.strip().lower()
     with get_connection() as conn:
         user = conn.execute(
@@ -453,7 +482,7 @@ def doctor_login(payload: LoginPayload, response: Response) -> dict[str, Any]:
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Access denied: Only authorised doctor accounts can access the Doctor Portal.",
         )
-    _set_session_cookie(response, user)
+    _set_session_cookie(response, user, request)
     return {
         "id": user["id"],
         "full_name": user["full_name"],
@@ -465,7 +494,7 @@ def doctor_login(payload: LoginPayload, response: Response) -> dict[str, Any]:
 
 
 @app.post("/api/auth/patient/login")
-def patient_login(payload: LoginPayload, response: Response) -> dict[str, Any]:
+def patient_login(payload: LoginPayload, response: Response, request: Request) -> dict[str, Any]:
     ident = payload.identifier.strip().lower()
     with get_connection() as conn:
         user = conn.execute(
@@ -480,12 +509,12 @@ def patient_login(payload: LoginPayload, response: Response) -> dict[str, Any]:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid patient credentials.")
     if user["role"] != "patient":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Please use a patient account here.")
-    _set_session_cookie(response, user)
+    _set_session_cookie(response, user, request)
     return {"id": user["id"], "full_name": user["full_name"], "role": user["role"]}
 
 
 @app.post("/api/auth/patient/register")
-def patient_register(payload: RegisterPayload, response: Response) -> dict[str, Any]:
+def patient_register(payload: RegisterPayload, response: Response, request: Request) -> dict[str, Any]:
     contact = payload.contact.strip().lower()
     new_id = f"ARG-P-{secrets.randbelow(9000) + 1000}"
     now_iso = utc_now_iso()
@@ -516,13 +545,19 @@ def patient_register(payload: RegisterPayload, response: Response) -> dict[str, 
                 (new_id, key, order, title),
             )
         user = conn.execute("SELECT * FROM users WHERE id = ?", (new_id,)).fetchone()
-    _set_session_cookie(response, user)
+    _set_session_cookie(response, user, request)
     return {"id": user["id"], "full_name": user["full_name"], "role": "patient"}
 
 
 @app.post("/api/auth/logout")
-def logout(response: Response) -> dict[str, str]:
-    response.delete_cookie(SESSION_COOKIE_NAME, path="/")
+def logout(response: Response, request: Request) -> dict[str, str]:
+    response.delete_cookie(
+        SESSION_COOKIE_NAME,
+        path="/",
+        httponly=True,
+        samesite="lax",
+        secure=_is_https_request(request),
+    )
     return {"status": "signed_out"}
 
 
@@ -1721,7 +1756,7 @@ def create_external_share(
         "Active",
     )
 
-    origin = str(request.base_url).rstrip("/")
+    origin = _get_public_origin(request)
     rel_url = f"/external-report.html?token={quote(raw_token, safe='')}"
     full_url = f"{origin}{rel_url}"
     qr_svg = generate_qr_svg(full_url)
@@ -1993,6 +2028,14 @@ def external_log_pdf(token: str = "") -> dict[str, str]:
     return {"status": "logged"}
 
 
+@app.get("/healthz")
+def healthz(response: Response) -> dict[str, str]:
+    response.headers["Cache-Control"] = "no-store"
+    with get_connection() as conn:
+        conn.execute("SELECT 1").fetchone()
+    return {"status": "ok"}
+
+
 # ============================================================================
 # Safe Frontend Page & Brand Asset Routes (Never expose DB or private uploads)
 # ============================================================================
@@ -2025,4 +2068,5 @@ def serve_public_page(filename: str) -> FileResponse:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=True)
+    port = int(os.environ.get("PORT", "8000"))
+    uvicorn.run("app:app", host="0.0.0.0", port=port, proxy_headers=True, forwarded_allow_ips="*")

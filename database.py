@@ -14,8 +14,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "aarogya.db"
-PROTECTED_UPLOAD_DIR = BASE_DIR / "storage" / "protected_uploads"
+_env_db_path = os.environ.get("AAROGYA_DB_PATH", "").strip()
+_env_upload_dir = os.environ.get("AAROGYA_UPLOAD_DIR", "").strip()
+DB_PATH = Path(_env_db_path).expanduser().resolve() if _env_db_path else (BASE_DIR / "aarogya.db")
+PROTECTED_UPLOAD_DIR = (
+    Path(_env_upload_dir).expanduser().resolve()
+    if _env_upload_dir
+    else (BASE_DIR / "storage" / "protected_uploads")
+)
 
 HISTORY_SECTION_KEYS = [
     ("presentingComplaints", 1, "Presenting Complaints"),
@@ -54,7 +60,8 @@ def hash_share_token(raw_token: str) -> str:
 
 
 def get_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH)
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
