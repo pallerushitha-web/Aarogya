@@ -19,8 +19,8 @@
         Aarogya does not provide medical diagnosis or emergency care. For urgent or life-threatening symptoms, please seek immediate medical attention.
       </p>
       <p class="notice-status">
-        <span class="notice-badge notice-badge-phase">Phase 1 Active</span>
-        Landing Page Foundation &bull; Demonstration preview uses fictional data
+        <span class="notice-badge notice-badge-phase">Live Platform</span>
+        Patient, Doctor &amp; External Share Portals Active &bull; Demonstration accounts use fictional data
       </p>
     </div>
   </div>
@@ -62,8 +62,8 @@
         </div>
 
         <div class="nav-actions">
-          <button type="button" class="btn btn-outline btn-sm" data-portal-trigger="doctor">Doctor Portal</button>
-          <button type="button" class="btn btn-primary btn-sm" data-portal-trigger="patient">Get Started</button>
+          <a href="doctor-login.html" class="btn btn-outline btn-sm">Doctor Login</a>
+          <a href="patient-login.html" class="btn btn-primary btn-sm">Patient Login</a>
         </div>
       </nav>
 
@@ -95,19 +95,23 @@
           <h1 id="hero-heading" class="hero-title">Your Health. Your History. Your Care.</h1>
 
           <p class="hero-description">
-            Aarogya helps patients and families independently record their medical history, organise prescriptions and diagnostic scans, and prepare clear, accurate summaries for doctors before every consultation.
+            Aarogya is a working healthcare history management platform where patients record structured medical history, upload prescriptions and diagnostic scans, generate printable complete reports, and securely share records with doctors via expiring links and QR codes.
           </p>
 
           <div class="hero-cta-group">
-            <button type="button" class="btn btn-primary btn-lg" data-portal-trigger="patient">
-              Get Started
-              <span class="btn-subtext">Patient Portal (Phase 2)</span>
-            </button>
-            <button type="button" class="btn btn-secondary btn-lg" data-portal-trigger="doctor">
-              Doctor Portal
-              <span class="btn-subtext">Clinician Access (Planned)</span>
-            </button>
+            <a href="patient-login.html" class="btn btn-primary btn-lg">
+              Patient Login
+              <span class="btn-subtext">Open Patient Portal</span>
+            </a>
+            <a href="doctor-login.html" class="btn btn-secondary btn-lg">
+              Doctor Login
+              <span class="btn-subtext">Authorised Clinician Portal</span>
+            </a>
           </div>
+
+          <p style="margin:-0.65rem 0 1.5rem;font-size:0.98rem;color:var(--text-muted);">
+            New to Aarogya? <a href="patient-register.html" style="color:var(--teal-dark);font-weight:700;">Register as a Patient &rarr;</a>
+          </p>
 
           <ul class="hero-assurances" aria-label="Core platform commitments">
             <li>Designed for elderly patients &amp; first-time digital users</li>
@@ -159,7 +163,7 @@
             </div>
 
             <p class="preview-footnote">
-              Illustrative preview only. Interactive history entry, uploads, and sharing are planned for upcoming portal pages.
+              Sample preview using fictional demonstration data. Sign in via Patient Login or Doctor Login to use the live portals.
             </p>
           </div>
         </aside>
@@ -201,10 +205,10 @@
         </div>
 
         <!-- 9 Clinical Sections Overview Strip -->
-        <div class="clinical-strip" aria-label="Planned nine medical history sections">
+        <div class="clinical-strip" aria-label="Nine medical history sections">
           <div class="clinical-strip-header">
-            <h3>Planned Nine-Section Digital Medical History Structure</h3>
-            <span class="status-badge status-planned">Planned in Patient Portal</span>
+            <h3>Nine-Section Digital Medical History Structure</h3>
+            <span class="status-badge status-live">Live in Patient Portal</span>
           </div>
           <ol class="clinical-list">
             <li>Presenting Complaints</li>
@@ -228,11 +232,10 @@
           <p class="section-kicker">Platform Capabilities</p>
           <h2 id="features-heading" class="section-title">Designed Around Real Healthcare Needs</h2>
           <p class="section-subtitle">
-            Each capability below reflects the complete Aarogya roadmap. Currently, only this landing page and its accessibility controls are live; patient and doctor workflows will be built progressively.
+            Explore the core capabilities active across Aarogya&rsquo;s Patient Portal, Doctor Portal, and Account-Free External Doctor View.
           </p>
-          <div class="implementation-legend" role="note" aria-label="Implementation status key">
-            <span class="legend-item"><span class="status-badge status-live">Implemented Now</span> Landing page, brand identity &amp; accessibility layout</span>
-            <span class="legend-item"><span class="status-badge status-planned">Planned Module</span> Upcoming Patient, Doctor &amp; External Share portals</span>
+          <div class="implementation-legend" role="note" aria-label="Platform capabilities overview">
+            <span class="legend-item"><span class="status-badge status-live">Live Feature</span> Connected to FastAPI &amp; SQLite with role-based consent controls</span>
           </div>
         </div>
 
@@ -246,11 +249,11 @@
                   <path d="M9 12h6M9 16h4" />
                 </svg>
               </div>
-              <span class="status-badge status-planned">Planned Module</span>
+              <span class="status-badge status-live">Live Feature</span>
             </div>
             <h3>Digital Medical History</h3>
             <p>
-              Guided manual entry across nine structured clinical sections, with source and date tracking plus clear options for unknown or unavailable details.
+              Step-by-step entry across nine structured clinical sections, with source and date tracking plus clear options for unknown or unavailable details.
             </p>
           </article>
 
@@ -263,11 +266,11 @@
                   <path d="M12 17v5M8 22h8" />
                 </svg>
               </div>
-              <span class="status-badge status-planned">Planned Module</span>
+              <span class="status-badge status-live">Guided UI Ready</span>
             </div>
             <h3>Voice-Assisted Case Taking</h3>
             <p>
-              Speak naturally in guided steps, with editable transcripts, manual entry fallback for speech errors, and multilingual language planning.
+              Structured conversational prompts with editable transcript fields and direct manual fallback so speech errors or language gaps never block entry.
             </p>
           </article>
 
@@ -280,11 +283,11 @@
                   <path d="M12 18v-6M9 15l3-3 3 3" />
                 </svg>
               </div>
-              <span class="status-badge status-planned">Planned Module</span>
+              <span class="status-badge status-live">Live Feature</span>
             </div>
             <h3>Medical Document Upload</h3>
             <p>
-              Store prescriptions, lab reports, and discharge summaries with duplicate file alerts, OCR text extraction, and patient review to fix OCR mistakes.
+              Upload prescriptions, laboratory reports, and discharge summaries to protected storage with category tagging and patient-editable extracted text review.
             </p>
           </article>
 
@@ -296,11 +299,11 @@
                   <polyline points="12 7 12 12 15 14" />
                 </svg>
               </div>
-              <span class="status-badge status-planned">Planned Module</span>
+              <span class="status-badge status-live">Live Feature</span>
             </div>
-            <h3>Diagnostic Records Timeline</h3>
+            <h3>Diagnostic Records &amp; Imaging Viewer</h3>
             <p>
-              Organise MRI, CT, X-ray, ultrasound, and ECG investigations chronologically, keeping large original scans separate from lightweight PDF previews.
+              Organise MRI, CT, X-ray, ultrasound, and ECG records chronologically with a zoomable viewer, separating original scans from lightweight previews.
             </p>
           </article>
 
@@ -313,11 +316,11 @@
                   <path d="M20.2 18.2 22 20" />
                 </svg>
               </div>
-              <span class="status-badge status-planned">Planned Module</span>
+              <span class="status-badge status-live">Live Feature</span>
             </div>
-            <h3>AI-Assisted Medical Summary</h3>
+            <h3>Structured Summary &amp; Complete Report</h3>
             <p>
-              Compiles strictly patient-provided and verified extracted facts into structured, printable PDF summaries &mdash; reviewed and corrected by you before sharing.
+              Compiles patient-entered history, medications, investigations, and clinician verification notes into a printable Complete Medical Report PDF without automated diagnosis.
             </p>
           </article>
 
@@ -331,11 +334,11 @@
                   <path d="M14 14h3v3h-3zM19 14v7M14 19h7" />
                 </svg>
               </div>
-              <span class="status-badge status-planned">Planned Module</span>
+              <span class="status-badge status-live">Live Feature</span>
             </div>
-            <h3>Secure Record Sharing</h3>
+            <h3>Secure Record Sharing &amp; QR Codes</h3>
             <p>
-              Share authorised records via unique expiring links and QR codes, with instant revocation, access logs, and account-free external doctor access.
+              Generate SHA-256 hashed share links and downloadable QR codes with granular permissions, expiry periods, instant revocation, access logs, and account-free doctor viewing.
             </p>
           </article>
         </div>
@@ -349,7 +352,7 @@
           <p class="section-kicker">How It Works</p>
           <h2 id="how-heading" class="section-title">Four Calm Steps From Home to Consultation</h2>
           <p class="section-subtitle">
-            Planned end-to-end workflow for patients, caregivers, clinic staff, and reviewing doctors.
+            An end-to-end clinical preparation workflow connecting patients, caregivers, and reviewing doctors.
           </p>
         </div>
 
@@ -358,7 +361,7 @@
             <span class="step-number" aria-hidden="true">01</span>
             <h3>Record Your History</h3>
             <p>
-              Enter details manually or with voice guidance at your own pace. Draft saving is planned for low-connectivity areas and shared devices.
+              Enter details manually or follow guided prompts at your own pace, saving progress directly to your patient account.
             </p>
           </li>
 
@@ -366,7 +369,7 @@
             <span class="step-number" aria-hidden="true">02</span>
             <h3>Upload Reports &amp; Scans</h3>
             <p>
-              Add prescriptions, laboratory reports, and diagnostic imaging. Duplicate warnings and OCR text verification help keep files tidy and accurate.
+              Add prescriptions, laboratory reports, and diagnostic imaging with metadata dates, scan previews, and text verification.
             </p>
           </li>
 
@@ -404,7 +407,7 @@
           <article class="privacy-card">
             <h3>Consent, Expiry &amp; Access History</h3>
             <p>
-              Patients control which sections and files are shared. Planned share links include expiry times, instant revocation, and an audit trail showing when records were viewed.
+              Patients control which sections and files are shared. Both doctor grants and external share links enforce expiry times, instant revocation, and an audit trail of granted and denied views.
             </p>
           </article>
 
@@ -418,14 +421,14 @@
           <article class="privacy-card">
             <h3>No Invented Interpretations or Diagnoses</h3>
             <p>
-              AI summaries are designed to organise only patient-provided or verified extracted facts. Original diagnostic scans are preserved intact without automated clinical interpretation.
+              Structured summaries compile only patient-provided or reviewed records. Original diagnostic scans are preserved intact without automated clinical diagnosis or radiological interpretation.
             </p>
           </article>
 
           <article class="privacy-card">
-            <h3>Prepared for Interoperability, Honest Today</h3>
+            <h3>Honest Interoperability Scope</h3>
             <p>
-              Data models are being structured for future standards-based healthcare exchange, without making false claims of live ABDM or external hospital EHR integration today.
+              Data models follow structured clinical sections without claiming hospital EHR integration, clinical certification, or live ABDM connectivity in this prototype.
             </p>
           </article>
         </div>
@@ -437,7 +440,7 @@
           </div>
           <div class="safety-callout-item">
             <strong>Shared Computers &amp; Assisted Entry:</strong>
-            Future login flows will include clear sign-out reminders and staff-assisted workflows for patients without a personal smartphone.
+            Patient accounts support caregiver/assisted profile settings, explicit sign-out controls, and session timeouts for shared home or clinic computers.
           </div>
         </div>
       </div>
@@ -447,10 +450,10 @@
     <section class="section section-light" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-grid">
         <div class="contact-card">
-          <p class="section-kicker">Contact &amp; Project Status</p>
-          <h2 id="contact-heading" class="section-title-sm">Connect With the Aarogya Prototype Team</h2>
+          <p class="section-kicker">Platform Architecture &amp; Inquiry</p>
+          <h2 id="contact-heading" class="section-title-sm">Connect With the Aarogya Prototype</h2>
           <p class="contact-intro">
-            This Phase 1 release establishes the public landing page and design foundation. No user accounts, clinical records, or backend services are active yet.
+            Aarogya runs as a connected healthcare record platform powered by a Python FastAPI and SQLite backend. Sign in with the synthetic demo accounts or register a new patient profile to explore all workflows.
           </p>
 
           <dl class="contact-details">
@@ -462,46 +465,46 @@
               </dd>
             </div>
             <div>
-              <dt>Planned Technology Stack</dt>
-              <dd>HTML, CSS, JavaScript frontend &bull; Python, FastAPI &amp; SQLite backend (upcoming phase)</dd>
+              <dt>Implemented Technology Stack</dt>
+              <dd>HTML, CSS, JavaScript frontend &bull; Python, FastAPI &amp; SQLite backend</dd>
             </div>
             <div>
-              <dt>Supported Access Model</dt>
-              <dd>Patient Portal, Doctor Portal &amp; Account-Free Authorised External Doctor View (Planned)</dd>
+              <dt>Supported Access Portals</dt>
+              <dd>Patient Portal, Registered Doctor Portal &amp; Account-Free External Doctor Share View</dd>
             </div>
           </dl>
           <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
         </div>
 
-        <aside class="roadmap-card" aria-label="Progressive development roadmap">
-          <h3>Progressive Platform Roadmap</h3>
+        <aside class="roadmap-card" aria-label="Implemented platform modules">
+          <h3>Implemented Platform Modules</h3>
           <ul class="roadmap-list">
             <li class="roadmap-done">
-              <span class="status-badge status-live">Phase 1 &bull; Current</span>
+              <span class="status-badge status-live">Implemented</span>
               <div>
-                <strong>Landing Page Foundation</strong>
-                <p>Brand identity, accessible layout, feature overview, privacy commitments, and navigation.</p>
+                <strong>Patient Registration, Login &amp; History</strong>
+                <p>Account onboarding, profile settings, nine-section medical history entry, and voice-guided case-taking interface.</p>
               </div>
             </li>
-            <li>
-              <span class="status-badge status-planned">Phase 2 &bull; Next</span>
+            <li class="roadmap-done">
+              <span class="status-badge status-live">Implemented</span>
               <div>
-                <strong>Patient Registration, Login &amp; Dashboard</strong>
-                <p>Account onboarding, nine-section medical history entry, and voice-assisted drafting UI.</p>
+                <strong>Documents, Diagnostics &amp; Complete Report</strong>
+                <p>Protected uploads, zoomable imaging viewer, chronological timeline, structured summary, and printable PDF export.</p>
               </div>
             </li>
-            <li>
-              <span class="status-badge status-planned">Phase 3 &bull; Planned</span>
+            <li class="roadmap-done">
+              <span class="status-badge status-live">Implemented</span>
               <div>
-                <strong>Documents, Timeline, AI Summary &amp; Sharing</strong>
-                <p>Upload workflows, OCR correction, diagnostic timeline, PDF export, QR sharing, and consent controls.</p>
+                <strong>Registered Doctor Portal</strong>
+                <p>Authorised clinician login, patient-consented record review, verification notes separated from patient history, and access history.</p>
               </div>
             </li>
-            <li>
-              <span class="status-badge status-planned">Phase 4 &bull; Planned</span>
+            <li class="roadmap-done">
+              <span class="status-badge status-live">Implemented</span>
               <div>
-                <strong>Doctor Portal, External View &amp; FastAPI Backend</strong>
-                <p>Authorised doctor review, verification notes, access logs, and persistent Python/SQLite storage.</p>
+                <strong>External QR Sharing &amp; FastAPI Backend</strong>
+                <p>Cryptographic SHA-256 hashed external share links, downloadable QR codes, instant revocation, expiry enforcement, and audit logs.</p>
               </div>
             </li>
           </ul>
@@ -517,7 +520,7 @@
         <img src="assets/aarogya-logo-light.svg" alt="Aarogya — Digital Health History" class="footer-logo" width="220" height="62" />
         <p class="footer-tagline">Your Health. Your History. Your Care.</p>
         <p class="footer-note">
-          AI-Assisted Patient Case-Taking and Digital Medical History Management Platform. Phase 1 Frontend Foundation &mdash; fictional demonstration data only.
+          AI-Assisted Patient Case-Taking and Digital Medical History Management Platform &mdash; synthetic demonstration data only.
         </p>
       </div>
 
@@ -534,47 +537,27 @@
       </div>
 
       <div class="footer-links-group">
-        <h4>Upcoming Portals</h4>
+        <h4>Platform Portals</h4>
         <ul>
-          <li><button type="button" class="footer-link-btn" data-portal-trigger="patient">Get Started (Patient Flow)</button></li>
-          <li><button type="button" class="footer-link-btn" data-portal-trigger="doctor">Doctor Portal (Clinician Flow)</button></li>
+          <li><a href="patient-login.html">Patient Login</a></li>
+          <li><a href="patient-register.html">Patient Registration</a></li>
+          <li><a href="doctor-login.html">Doctor Login</a></li>
+          <li><a href="patient-dashboard.html">Patient Dashboard</a></li>
+          <li><a href="doctor-dashboard.html">Doctor Dashboard</a></li>
         </ul>
         <p class="footer-disclaimer">
-          Not for emergency medical care. No live hospital or ABDM integration is claimed in this prototype.
+          Not for emergency medical care. No clinical certification or live hospital / ABDM integration is claimed in this prototype.
         </p>
       </div>
     </div>
 
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <p>&copy; <span id="current-year">2026</span> Aarogya Healthcare Prototype. All demonstration content is fictional.</p>
+        <p>&copy; <span id="current-year">2026</span> Aarogya Healthcare Platform Prototype. All demonstration data is fictional.</p>
         <a href="#top" class="back-to-top">Back to top</a>
       </div>
     </div>
   </footer>
-
-  <!-- Honest Portal Flow Preview Modal (No fake login) -->
-  <div class="modal-backdrop" id="portal-modal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
-      <div class="modal-header">
-        <div class="modal-brand-row">
-          <img src="assets/aarogya-icon.svg" alt="" width="36" height="36" aria-hidden="true" />
-          <span class="status-badge status-planned" id="modal-badge">Planned Module</span>
-        </div>
-        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close dialog">&times;</button>
-      </div>
-
-      <h2 id="modal-title" class="modal-title">Portal Module Planned</h2>
-      <p id="modal-desc" class="modal-desc"></p>
-
-      <div class="modal-details" id="modal-details"></div>
-
-      <div class="modal-actions">
-        <a href="#features" class="btn btn-outline" id="modal-features-link">Review Planned Features</a>
-        <button type="button" class="btn btn-primary" id="modal-confirm-btn">Got It</button>
-      </div>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>
