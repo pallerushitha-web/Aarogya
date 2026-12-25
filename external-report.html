@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorised Shared Medical Report — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" style="max-width:1120px;margin:0 auto;padding:1.5rem 1.25rem 3rem;">
+    <!-- Top Header -->
+    <header class="card" style="border-top:5px solid var(--teal);margin-bottom:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <img src="assets/aarogya-logo.svg" alt="Aarogya" width="175" />
+        <div>
+          <h1 style="margin:0;font-size:1.38rem;color:var(--navy);">Authorised Shared Medical Report</h1>
+          <p id="ext-header-subtitle" class="form-hint" style="margin:0.15rem 0 0;">Read-only patient-shared medical record &bull; No Aarogya account required</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;" class="no-print">
+        <span id="ext-expiry-badge" class="badge badge-teal">Checking link...</span>
+        <span id="ext-permission-badge" class="badge badge-gold">View Only</span>
+        <button type="button" id="ext-pdf-btn" class="btn btn-primary btn-sm" hidden>Print / Save PDF</button>
+        <button type="button" id="ext-text-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+      </div>
+    </header>
+
+    <!-- Error / Expired / Revoked State -->
+    <section id="ext-error-card" class="card" style="border-left:5px solid #B83232;padding:1.75rem;" hidden>
+      <span id="ext-error-badge" class="badge badge-danger" style="margin-bottom:0.65rem;">Access Denied</span>
+      <h2 id="ext-error-title" class="card-title" style="color:var(--danger-text);margin-bottom:0.5rem;">Unable to Open Shared Medical Report</h2>
+      <p id="ext-error-message" style="margin:0 0 0.85rem;font-weight:600;color:var(--navy);"></p>
+      <p class="form-hint" style="margin:0 0 1.25rem;max-width:680px;">
+        For patient privacy and security, Aarogya links immediately stop working when they are revoked by the patient, reach their expiry time, or have external sharing disabled. If medical consultation access is still needed, please ask the patient to generate a new secure link or QR code.
+      </p>
+      <a href="index.html" class="btn btn-outline btn-sm">Return to Aarogya Home</a>
+    </section>
+
+    <!-- Valid Authorised Report View -->
+    <div id="ext-report-content" class="stack" hidden>
+      <div class="prototype-banner no-print" style="margin-bottom:0;">
+        <strong>Read-Only External Clinician View:</strong> Every view and file access through this link is logged for the patient&rsquo;s transparency. Original patient records cannot be modified here, and Aarogya does not provide automated diagnoses.
+      </div>
+
+      <!-- Patient Information -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Patient Information</h2>
+            <p class="card-subtitle" id="ext-share-label"></p>
+          </div>
+          <span class="badge badge-navy">Read-Only</span>
+        </div>
+        <div class="report-kv-grid">
+          <div><strong>Full Name:</strong> <span id="ext-p-name"></span></div>
+          <div><strong>Age / DOB:</strong> <span id="ext-p-age"></span></div>
+          <div><strong>Gender:</strong> <span id="ext-p-gender"></span></div>
+          <div><strong>Blood Group:</strong> <span id="ext-p-blood"></span></div>
+        </div>
+      </section>
+
+      <!-- AI Summary (if permitted) -->
+      <section class="card" id="ext-summary-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Structured Medical History Summary</h2>
+            <p class="card-subtitle">Compiled strictly from patient-entered and verified records</p>
+          </div>
+          <span class="badge badge-gold">Patient-Verified Summary</span>
+        </div>
+        <p id="ext-ai-summary" style="white-space:pre-line;margin:0;"></p>
+      </section>
+
+      <!-- Nine-Section Medical History (if permitted) -->
+      <section class="card" id="ext-history-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Medical History (9 Clinical Sections)</h2>
+            <p class="card-subtitle">Read-only view of patient-provided history</p>
+          </div>
+        </div>
+        <div id="ext-history-list" class="stack" style="gap:0.75rem;"></div>
+      </section>
+
+      <!-- Diagnostic Investigations & Imaging (if permitted) -->
+      <section class="card" id="ext-diagnostics-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Diagnostic Investigations &amp; Imaging</h2>
+            <p class="card-subtitle">Includes scan, report, and upload date &amp; time</p>
+          </div>
+        </div>
+        <div id="ext-diagnostics-list" class="scan-preview-grid"></div>
+      </section>
+
+      <!-- Uploaded Documents & Lab Reports (if permitted) -->
+      <section class="card" id="ext-documents-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Uploaded Medical Documents &amp; Lab Reports</h2>
+            <p class="card-subtitle">Includes upload date &amp; time and OCR-reviewed text</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Category</th>
+                <th>Document Date &amp; Uploaded Time</th>
+                <th>Recorded Text</th>
+                <th class="no-print">Access</th>
+              </tr>
+            </thead>
+            <tbody id="ext-documents-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Existing Clinician Verification Notes -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Clinician Verification Notes</h2>
+        </div>
+        <div id="ext-doctor-notes" class="stack" style="gap:0.65rem;"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Zoomable Scan Preview Modal -->
+  <div class="modal-backdrop" id="ext-scan-modal" hidden>
+    <div class="modal-dialog" style="max-width:860px;" role="dialog" aria-modal="true" aria-labelledby="ext-scan-modal-title">
+      <div class="modal-header">
+        <h2 id="ext-scan-modal-title" class="card-title">Diagnostic Scan Preview</h2>
+        <div style="display:flex;gap:0.4rem;align-items:center;">
+          <button type="button" id="ext-zoom-out" class="btn btn-outline btn-sm">&minus; Zoom</button>
+          <span id="ext-zoom-label" style="font-size:0.85rem;font-weight:700;">100%</span>
+          <button type="button" id="ext-zoom-in" class="btn btn-outline btn-sm">+ Zoom</button>
+          <button type="button" id="ext-scan-close" class="btn btn-outline btn-sm">&times;</button>
+        </div>
+      </div>
+      <div class="viewer-canvas" id="ext-scan-canvas" style="border-radius:var(--radius-sm);"></div>
+      <p id="ext-scan-modal-meta" class="form-hint" style="margin:0.75rem 0 0;"></p>
+    </div>
+  </div>
+
+  <!-- Associated Report Modal -->
+  <div class="modal-backdrop" id="ext-report-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="ext-rep-modal-title">
+      <div class="modal-header">
+        <h2 id="ext-rep-modal-title" class="card-title">Associated Diagnostic Report</h2>
+        <button type="button" id="ext-rep-close" class="btn btn-outline btn-sm">&times;</button>
+      </div>
+      <div id="ext-rep-body"></div>
+    </div>
+  </div>
+
+  <script src="external-report.js?v=4"></script>
+</body>
+</html>

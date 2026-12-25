@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Login — Aarogya Clinician Portal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+  <link rel="stylesheet" href="doctor-portal.css" />
+</head>
+<body data-page="doctor-login">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="auth-page">
+    <div class="auth-top-links">
+      <a href="index.html" class="btn btn-outline btn-sm">&larr; Back to Aarogya Home</a>
+      <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+    </div>
+
+    <div class="auth-shell">
+      <aside class="auth-aside auth-aside-doctor">
+        <div>
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya — Digital Health History" width="210" height="59" />
+          <h1>Aarogya Clinician Portal</h1>
+          <p>Review patient-authorised nine-section medical histories, chronological diagnostic timelines, and protected scan previews before or during consultations.</p>
+          <ul class="auth-aside-list">
+            <li>Role-based clinician authentication &amp; audit logging</li>
+            <li>Respects patient consent, expiry windows &amp; revocations</li>
+            <li>Preserves original patient text &amp; original diagnostic scans</li>
+          </ul>
+        </div>
+        <div class="auth-aside-footer">
+          Only authorised doctor accounts may access the Doctor Portal. Patient accounts are rejected by role-based access control.
+        </div>
+      </aside>
+
+      <div class="auth-main">
+        <div class="auth-main-header">
+          <span class="badge badge-navy">Secure Clinician Auth</span>
+          <a href="patient-login.html" class="text-link">Switch to Patient Login</a>
+        </div>
+
+        <h2>Doctor Login</h2>
+        <p class="auth-subtext">
+          Sign in with your clinician email or registration ID.<br />
+          Synthetic demo account: <code>dr.arvind.kulkarni@example.org</code> / <code>Doctor@2026</code>
+        </p>
+
+        <div id="doc-login-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <form id="doctor-login-form" class="stack" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="doc-login-id">Clinician Email or Registration ID</label>
+            <input id="doc-login-id" class="input" type="text" value="dr.arvind.kulkarni@example.org" autocomplete="username" required />
+            <span id="doc-login-id-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="doc-login-password">Password</label>
+            <input id="doc-login-password" class="input" type="password" value="Doctor@2026" autocomplete="current-password" required />
+            <span id="doc-login-password-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-navy btn-lg">Sign In to Doctor Portal &rarr;</button>
+        </form>
+
+        <div class="auth-links-row">
+          <span class="form-hint">Second demo doctor: <code>dr.priya.menon@example.org</code> / <code>Doctor@2026</code></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="doctor-portal.js"></script>
+</body>
+</html>

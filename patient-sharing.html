@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Record Sharing — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="sharing">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Consent First</strong><br />Expire or revoke links anytime.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">Secure Record Sharing</h1>
+            <p class="topbar-subtitle">Share with external doctors via secure link &amp; QR code, or grant Aarogya Doctor Portal access</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>Security &amp; Token Privacy:</strong> External share links use a 256-bit random token whose SHA-256 hash is stored in the database (patient IDs are never placed in the URL). External doctors receive read-only access only and cannot edit your records. You can revoke any link immediately.
+        </div>
+
+        <div id="share-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <div class="stack">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+            <h2 style="margin:0;font-size:1.08rem;color:var(--navy);">1. External Doctor Share Links &amp; QR Codes (No Aarogya Account Needed)</h2>
+            <span class="badge badge-teal">Live Database &amp; Token Security</span>
+          </div>
+
+          <!-- PHASE 4: EXTERNAL DOCTOR LINK & QR CODE SHARING -->
+          <div class="grid-2">
+            <form id="ext-share-form" class="card stack" style="gap:1rem;">
+              <div class="card-header" style="margin-bottom:0;">
+                <div>
+                  <h2 class="card-title">Share With External Doctor (No Account Needed)</h2>
+                  <p class="card-subtitle">Generate a time-limited, read-only link &amp; downloadable QR code</p>
+                </div>
+                <span class="badge badge-teal">Read-Only Token</span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="ext-share-label">Consultation / Doctor Label (Optional)</label>
+                <input id="ext-share-label" class="input" type="text" placeholder="e.g. Orthopaedic Consult — Dr. Mehta" maxlength="80" />
+              </div>
+
+              <div>
+                <p class="form-label" style="margin:0 0 0.45rem;">1. Choose Information to Share</p>
+                <label style="display:block;margin-bottom:0.35rem;"><input type="checkbox" name="ext-scope" value="history" checked /> Structured 9-Section Medical History</label>
+                <label style="display:block;margin-bottom:0.35rem;"><input type="checkbox" name="ext-scope" value="summary" checked /> Structured Medical History Summary</label>
+                <label style="display:block;margin-bottom:0.35rem;"><input type="checkbox" name="ext-scope" value="documents" checked /> Uploaded Prescriptions &amp; Lab Reports</label>
+                <label style="display:block;margin-bottom:0.35rem;"><input type="checkbox" name="ext-scope" value="diagnostics" checked /> Diagnostic Records &amp; Scan Previews</label>
+                <label style="display:block;"><input type="checkbox" name="ext-scope" value="original_scans" /> Allow Original Scan File Downloads</label>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="ext-share-expiry">2. Expiry Period</label>
+                  <select id="ext-share-expiry" class="select">
+                    <option value="1">1 Hour (Single Visit)</option>
+                    <option value="24" selected>24 Hours</option>
+                    <option value="168">7 Days</option>
+                    <option value="720">30 Days</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="ext-share-permission">3. External Permission</label>
+                  <select id="ext-share-permission" class="select">
+                    <option value="view" selected>View Only (No PDF Download)</option>
+                    <option value="pdf">View &amp; Print/Save PDF (Read-Only)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg">Generate Secure Link &amp; QR Code</button>
+            </form>
+
+            <div class="qr-box" style="display:flex;flex-direction:column;justify-content:center;">
+              <span class="badge badge-teal" id="ext-qr-status-badge" style="align-self:center;margin-bottom:0.65rem;">Generate a Link to Create QR Code</span>
+              <h2 class="card-title" style="margin-bottom:0.75rem;">External Consultation QR Code</h2>
+
+              <div id="ext-qr-preview" style="min-height:175px;display:flex;align-items:center;justify-content:center;margin:0 auto 0.85rem;padding:0.75rem;border:1px solid var(--border);border-radius:14px;background:#fff;">
+                <p class="form-hint" style="margin:0;max-width:240px;">Your scannable QR code will appear here immediately after generating a secure share link.</p>
+              </div>
+
+              <input id="ext-active-url" class="input" readonly value="No active link generated in this session yet" style="text-align:center;font-size:0.84rem;margin-bottom:0.85rem;" aria-label="Generated external share URL" />
+
+              <div style="display:flex;justify-content:center;gap:0.55rem;flex-wrap:wrap;">
+                <button type="button" id="ext-copy-btn" class="btn btn-outline btn-sm" disabled>Copy Link</button>
+                <button type="button" id="ext-download-png-btn" class="btn btn-primary btn-sm" disabled>Download QR (PNG)</button>
+                <button type="button" id="ext-download-svg-btn" class="btn btn-outline btn-sm" disabled>Download QR (SVG)</button>
+                <a id="ext-open-link-btn" href="#" target="_blank" rel="noopener" class="btn btn-navy btn-sm" style="pointer-events:none;opacity:0.5;">Open External View</a>
+              </div>
+              <p class="form-hint" style="margin:0.75rem 0 0;">For security, raw tokens are never stored in the database. Copy or download the QR right after creating a link.</p>
+            </div>
+          </div>
+
+          <!-- External Links History Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">External Share Links (Active, Expired &amp; Revoked)</h2>
+                <p class="card-subtitle">Revoked links stop working immediately; only hashed tokens are stored</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Consultation Label &amp; Token Hint</th>
+                    <th>Permitted Records</th>
+                    <th>Expiry &amp; Permission</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ext-shares-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;padding-top:1rem;border-top:1px solid var(--border);">
+            <h2 style="margin:0;font-size:1.08rem;color:var(--navy);">2. Registered Aarogya Doctor Portal Access (Account-Based Grants)</h2>
+            <span class="badge badge-navy">Existing Doctor Portal Feature</span>
+          </div>
+
+          <!-- PHASE 3 PRESERVED: AUTHORISED AAROGYA DOCTOR PORTAL GRANTS -->
+          <div class="sharing-grants-grid">
+            <form id="share-form" class="card stack" style="gap:1rem;">
+              <div class="card-header" style="margin-bottom:0;">
+                <div>
+                  <h2 class="card-title">Share With Registered Aarogya Doctor</h2>
+                  <p class="card-subtitle">Authorise an existing clinician in the Doctor Portal</p>
+                </div>
+                <span class="badge badge-navy">Doctor Portal</span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="share-doctor-id">Authorised Aarogya Doctor</label>
+                <select id="share-doctor-id" class="select">
+                  <option value="DOC-AK-01" selected>Dr. Arvind Kulkarni (MD, General Medicine)</option>
+                  <option value="DOC-PM-02">Dr. Priya Menon (MS, Orthopaedics)</option>
+                </select>
+              </div>
+
+              <div>
+                <p class="form-label" style="margin:0 0 0.45rem;">Included Records</p>
+                <label style="display:block;margin-bottom:0.35rem;"><input type="checkbox" name="share-scope" value="9-Section History" checked /> Structured 9-Section Medical History</label>
+                <label style="display:block;margin-bottom:0.35rem;"><input type="checkbox" name="share-scope" value="Verified Summary" checked /> Patient-Verified Summary</label>
+                <label style="display:block;margin-bottom:0.35rem;"><input type="checkbox" name="share-scope" value="Lab & Rx Docs" checked /> Uploaded Prescriptions &amp; Lab Reports</label>
+                <label style="display:block;"><input type="checkbox" name="share-scope" value="Original Scans" /> Original Diagnostic Scans (MRI/CT/X-Ray)</label>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="share-expiry">Link Expiry</label>
+                  <select id="share-expiry" class="select">
+                    <option value="24 Hours" selected>24 Hours</option>
+                    <option value="7 Days">7 Days</option>
+                    <option value="1 Hour">1 Hour (Single Visit)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="share-permission">Recipient Permission</label>
+                  <select id="share-permission" class="select">
+                    <option value="View Only (No PDF Download)" selected>View Only (No PDF Download)</option>
+                    <option value="View & Download PDF">View &amp; Download PDF</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-navy btn-lg">Grant Doctor Portal Access</button>
+            </form>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Aarogya Doctor Portal Grants</h2>
+                  <p class="card-subtitle">Active and revoked account grants</p>
+                </div>
+              </div>
+              <input id="share-active-url" class="input" readonly style="font-size:0.84rem;margin-bottom:0.85rem;" aria-label="Active doctor share token" />
+              <div class="table-wrap">
+                <table class="data-table grants-table">
+                  <thead><tr><th>Token &amp; Scope</th><th>Expiry &amp; Permission</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="share-links-body"></tbody>
+                </table>
+              </div>
+              <div style="margin-top:0.85rem;">
+                <button type="button" id="share-copy-btn" class="btn btn-outline btn-sm">Copy Active Grant Info</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="patient-portal.js?v=4"></script>
+</body>
+</html>

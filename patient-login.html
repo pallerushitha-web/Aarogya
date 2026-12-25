@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Login — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="auth-page">
+    <div class="auth-top-links">
+      <a href="index.html" class="btn btn-outline btn-sm">&larr; Back to Aarogya Home</a>
+      <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+    </div>
+
+    <div class="auth-shell">
+      <aside class="auth-aside">
+        <div>
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya — Digital Health History" width="210" height="59" />
+          <h1>Welcome Back to Your Health Record</h1>
+          <p>Your Health. Your History. Your Care. Sign in calmly to update your medical history, upload reports, or manage doctor sharing.</p>
+          <ul class="auth-aside-list">
+            <li>Simple, readable layout for patients of all ages</li>
+            <li>Supports family caregiver or clinic-staff assisted entry</li>
+            <li>Remember to sign out on shared computers</li>
+          </ul>
+        </div>
+        <div class="auth-aside-footer">
+          Not for medical emergencies. If you have severe chest pain, breathing trouble, or sudden weakness, seek immediate emergency hospital care.
+        </div>
+      </aside>
+
+      <div class="auth-main">
+        <div class="auth-main-header">
+          <span class="badge badge-teal">Connected Patient Auth</span>
+          <select class="select" style="width:auto;min-height:38px;font-size:0.85rem;" aria-label="Preferred language">
+            <option selected>English</option>
+            <option disabled>Hindi (Planned)</option>
+            <option disabled>Tamil (Planned)</option>
+            <option disabled>Marathi (Planned)</option>
+          </select>
+        </div>
+
+        <h2>Patient Login</h2>
+        <p class="auth-subtext">Sign in with your registered mobile number or email. Synthetic demo credentials: <code>meera.nair@example.com</code> / <code>Patient@2026</code></p>
+
+        <div id="login-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <form id="patient-login-form" class="stack" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="login-identifier">Mobile Number or Email</label>
+            <input id="login-identifier" class="input" type="text" value="meera.nair@example.com" autocomplete="username" required />
+            <span id="login-identifier-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="login-password">Password</label>
+            <input id="login-password" class="input" type="password" value="Patient@2026" autocomplete="current-password" required />
+            <span id="login-password-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label style="display:flex;align-items:center;gap:0.55rem;font-size:0.9rem;color:var(--navy);">
+              <input type="checkbox" id="login-shared-pc" />
+              I am using a shared or clinic computer (remind me before closing)
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">Sign In to Patient Portal &rarr;</button>
+        </form>
+
+        <div class="auth-links-row">
+          <a href="patient-forgot-password.html" class="text-link">Forgot Password?</a>
+          <a href="patient-register.html" class="text-link">New to Aarogya? Create Account</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

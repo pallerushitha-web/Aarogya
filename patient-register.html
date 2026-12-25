@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Registration — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="auth-page">
+    <div class="auth-top-links">
+      <a href="index.html" class="btn btn-outline btn-sm">&larr; Back to Aarogya Home</a>
+      <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+    </div>
+
+    <div class="auth-shell">
+      <aside class="auth-aside">
+        <div>
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya — Digital Health History" width="210" height="59" />
+          <h1>Create Your Patient Account</h1>
+          <p>Organise your medical history, prescriptions, and scans at your own pace. Family members and clinic staff can also assist registration.</p>
+          <ul class="auth-aside-list">
+            <li>Guided 9-section clinical history</li>
+            <li>Supports &ldquo;I don&rsquo;t know&rdquo; &amp; &ldquo;Not applicable&rdquo; answers</li>
+            <li>Granular consent before sharing with any doctor</li>
+          </ul>
+        </div>
+        <div class="auth-aside-footer">
+          Browser Preview Notice: Registration details are saved locally in your browser for demonstration only; no server account is created yet.
+        </div>
+      </aside>
+
+      <div class="auth-main">
+        <div class="auth-main-header">
+          <span class="badge badge-gold">Frontend Demo &bull; Local Browser Only</span>
+          <a href="patient-login.html" class="text-link">Already registered? Sign In</a>
+        </div>
+
+        <h2>Patient Registration</h2>
+        <p class="auth-subtext">Complete the fields below to set up your demonstration patient profile.</p>
+
+        <div id="register-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <form id="patient-register-form" class="form-grid" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="reg-name">Full Name *</label>
+            <input id="reg-name" class="input" type="text" placeholder="e.g. Meera Nair" required />
+            <span id="reg-name-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reg-age">Age or Year of Birth *</label>
+            <input id="reg-age" class="input" type="text" placeholder="e.g. 62 yrs (1964)" required />
+            <span id="reg-age-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reg-phone">Mobile Number or Email *</label>
+            <input id="reg-phone" class="input" type="text" placeholder="e.g. +91 98XXX XXX42" required />
+            <span id="reg-phone-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reg-language">Preferred Language</label>
+            <select id="reg-language" class="select">
+              <option value="English" selected>English</option>
+              <option value="Hindi (Planned)" disabled>Hindi (Planned)</option>
+              <option value="Malayalam (Planned)" disabled>Malayalam (Planned)</option>
+              <option value="Tamil (Planned)" disabled>Tamil (Planned)</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label class="form-label" for="reg-mode">Account Setup Mode</label>
+            <select id="reg-mode" class="select">
+              <option selected>Self-managed by patient</option>
+              <option>Assisted by family caregiver</option>
+              <option>Staff-assisted entry (no personal smartphone)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reg-password">Create Password *</label>
+            <input id="reg-password" class="input" type="password" placeholder="Minimum 6 characters" required />
+            <span id="reg-password-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reg-confirm">Confirm Password *</label>
+            <input id="reg-confirm" class="input" type="password" placeholder="Re-enter password" required />
+            <span id="reg-confirm-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label style="display:flex;align-items:flex-start;gap:0.55rem;font-size:0.88rem;color:var(--navy);">
+              <input type="checkbox" id="reg-consent" />
+              I understand Aarogya helps organise medical history and does not provide medical diagnosis or emergency care.
+            </label>
+            <span id="reg-consent-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field form-field-full">
+            <button type="submit" class="btn btn-primary btn-lg">Create Profile &amp; Open Patient Dashboard &rarr;</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

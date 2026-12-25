@@ -1,0 +1,59 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python bytecode, cache, and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment variables and secret credential files
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.crt
+*.secret
+storage/.session_secret
+credentials.json
+secrets.json
+
+# SQLite database files
+aarogya.db
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Patient-uploaded medical documents and private runtime storage
+storage/
+storage/protected_uploads/
+uploads/
+private/
+
+# Temporary, log, and OS metadata files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Backup archives
+*.zip
+*.7z
+*.rar
+

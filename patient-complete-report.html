@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Complete Medical Report — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="complete-report">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Unified Patient Report</strong><br />Representative previews only in PDF.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">My Complete Medical Report</h1>
+            <p class="topbar-subtitle">Unified medical history, investigations, scans, documents &amp; verification status</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>PDF Export &amp; Privacy Notice:</strong> Clicking &ldquo;Generate &amp; Download PDF&rdquo; uses your browser&rsquo;s Print / Save as PDF dialog (server-side PDF generation will be added with the backend). Large original MRI/CT archives are never embedded into the PDF &mdash; only selected representative previews and file references are included. Downloaded PDFs cannot be remotely revoked.
+        </div>
+
+        <div class="card no-print" style="margin-bottom:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+          <div>
+            <h2 class="card-title">Unified Patient Report Ready</h2>
+            <p class="card-subtitle">All data below updates dynamically from your saved history, documents, and diagnostic records.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            <a href="patient-history.html" class="btn btn-outline">Edit Medical History</a>
+            <button type="button" id="complete-print-btn" class="btn btn-primary btn-lg">Generate &amp; Download PDF (Print)</button>
+          </div>
+        </div>
+
+        <article id="complete-report-sheet" class="report-sheet">
+          <div class="report-header-bar">
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <img src="assets/aarogya-logo.svg" alt="Aarogya" width="165" />
+              <div>
+                <h2 style="margin:0;color:var(--navy);font-size:1.35rem;">My Complete Medical Report</h2>
+                <p id="complete-report-generated" class="form-hint" style="margin:0.15rem 0 0;">Generated: Demo</p>
+              </div>
+            </div>
+            <span class="badge badge-gold">Fictional Demonstration Data</span>
+          </div>
+
+          <!-- 1. Patient Information -->
+          <section class="report-section">
+            <h3 class="report-section-title"><span>1. Patient Information</span><span class="badge badge-teal">Verified Profile</span></h3>
+            <div class="report-kv-grid">
+              <div><strong>Full Name:</strong> <span id="cr-name"></span></div>
+              <div><strong>Patient ID:</strong> <span id="cr-id"></span></div>
+              <div><strong>Age / DOB:</strong> <span id="cr-age"></span></div>
+              <div><strong>Gender:</strong> <span id="cr-gender"></span></div>
+              <div><strong>Blood Group:</strong> <span id="cr-blood"></span></div>
+              <div><strong>Preferred Language:</strong> <span id="cr-lang"></span></div>
+              <div><strong>Emergency Contact:</strong> <span id="cr-emergency"></span></div>
+              <div><strong>Entry Mode:</strong> <span id="cr-mode"></span></div>
+            </div>
+          </section>
+
+          <!-- 2 to 10. All Nine Medical History Sections (incl. Medications, Allergies, Illnesses & Surgeries) -->
+          <div id="cr-history-sections"></div>
+
+          <!-- 11. Diagnostic Investigation Timeline -->
+          <section class="report-section">
+            <h3 class="report-section-title">
+              <span>11. Diagnostic Investigation Timeline</span>
+              <a href="patient-timeline.html" class="btn btn-outline btn-sm no-print">Open Full Timeline</a>
+            </h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Date</th><th>Investigation / Document</th><th>Hospital / Source</th><th>Reference / Status</th></tr></thead>
+                <tbody id="cr-timeline-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 12. X-Ray, CT & MRI Records -->
+          <section class="report-section">
+            <h3 class="report-section-title">
+              <span>12. X-Ray, CT &amp; MRI Records (Selected Representative Previews)</span>
+              <a href="patient-imaging-viewer.html" class="btn btn-outline btn-sm no-print">Open Image Viewer</a>
+            </h3>
+            <p class="form-hint" style="margin:0 0 0.5rem;">
+              Original high-resolution imaging files are preserved separately and are not embedded into PDF exports. Use the checkboxes below to choose representative scan thumbnails for your PDF.
+            </p>
+            <div id="cr-imaging-grid" class="scan-preview-grid"></div>
+          </section>
+
+          <!-- 13. Other Uploaded Medical Documents -->
+          <section class="report-section">
+            <h3 class="report-section-title">
+              <span>13. Prescriptions, Discharge Summaries &amp; Other Documents</span>
+              <a href="patient-documents.html" class="btn btn-outline btn-sm no-print">Manage Documents</a>
+            </h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Document</th><th>Category &amp; Size</th><th>Date &amp; OCR Status</th><th class="no-print">Preview</th></tr></thead>
+                <tbody id="cr-other-docs-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 14. Laboratory Reports -->
+          <section class="report-section">
+            <h3 class="report-section-title"><span>14. Laboratory &amp; Blood Test Reports</span></h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Report / Test</th><th>Date</th><th>Source / Status</th><th class="no-print">Preview</th></tr></thead>
+                <tbody id="cr-labs-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 15. AI-Assisted Medical History Summary -->
+          <section class="report-section">
+            <h3 class="report-section-title">
+              <span>15. AI-Assisted Clinical History Summary</span>
+              <span class="badge badge-gold">Prototype Notice</span>
+            </h3>
+            <p id="cr-ai-summary" style="white-space:pre-line;margin:0 0 0.65rem;"></p>
+            <p class="form-hint" style="margin:0;">
+              Disclaimer: Live AI clinical summarization is not connected to a backend model yet. This summary reflects strictly patient-entered and patient-reviewed records and is not a medical diagnosis.
+            </p>
+          </section>
+
+          <!-- 16. Doctor Notes & Verification Status -->
+          <section class="report-section">
+            <h3 class="report-section-title">
+              <span>16. Doctor Notes &amp; Verification Status</span>
+              <span class="badge badge-navy" id="cr-doc-status">Pending</span>
+            </h3>
+            <div id="cr-doctor-notes-list" class="stack" style="gap:0.75rem;"></div>
+          </section>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <!-- Document / Report Preview Modal -->
+  <div class="modal-backdrop" id="report-item-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+      <div class="modal-header">
+        <h2 id="report-modal-title" class="card-title">Document Preview</h2>
+        <button type="button" id="report-modal-close" class="btn btn-outline btn-sm">&times;</button>
+      </div>
+      <div id="report-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

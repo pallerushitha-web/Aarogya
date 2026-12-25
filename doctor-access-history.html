@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinician Access History — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+  <link rel="stylesheet" href="doctor-portal.css" />
+</head>
+<body data-page="doctor-access-history">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar portal-sidebar-doctor" id="portal-sidebar" aria-label="Doctor Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home"><img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" /></a>
+        <span class="sidebar-role-tag">Doctor</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Clinical Workspace</span>
+        <a href="doctor-dashboard.html" class="sidebar-link" data-nav-page="doctor-dashboard"><span>Doctor Dashboard</span></a>
+        <a href="doctor-records.html" class="sidebar-link" data-nav-page="doctor-records"><span>Patient Records</span></a>
+        <span class="sidebar-section-label">Patient Case Review</span>
+        <a href="doctor-history-review.html" class="sidebar-link" data-nav-page="doctor-history-review"><span>Medical History Review</span></a>
+        <a href="doctor-imaging-viewer.html" class="sidebar-link" data-nav-page="doctor-imaging-viewer"><span>Diagnostic Imaging Viewer</span></a>
+        <a href="doctor-complete-report.html" class="sidebar-link" data-nav-page="doctor-complete-report"><span>Complete Medical Report</span></a>
+        <a href="doctor-notes.html" class="sidebar-link" data-nav-page="doctor-notes"><span>Notes &amp; Verification</span></a>
+        <span class="sidebar-section-label">Compliance</span>
+        <a href="doctor-access-history.html" class="sidebar-link" data-nav-page="doctor-access-history"><span>Access History</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Audit Trail</strong><br />Every record view &amp; export is logged.</div>
+        <button type="button" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;" data-doctor-logout>Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">Access History</h1>
+            <p class="topbar-subtitle">Database audit log of clinician views, scan opens, PDF downloads &amp; verification notes</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <button type="button" id="doctor-profile-trigger" class="profile-chip" style="cursor:pointer;">
+            <span class="avatar-circle avatar-circle-navy" id="topbar-doctor-avatar">AK</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-doctor-name">Dr. Arvind Kulkarni</span>
+              <span class="profile-id" id="topbar-doctor-reg">Reg: MMC-2014-8421</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Clinician Record Access Audit Log</h2>
+              <p class="card-subtitle">Live entries from `access_logs` in `aarogya.db`</p>
+            </div>
+            <span class="badge badge-teal">Audit Logging Active</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Doctor Identity</th>
+                  <th>Patient Record Accessed</th>
+                  <th>Action Performed</th>
+                  <th>Channel</th>
+                  <th>Permission Status</th>
+                </tr>
+              </thead>
+              <tbody id="doc-access-history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="doctor-profile-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dp-modal-title">
+      <div class="modal-header">
+        <h2 id="dp-modal-title" class="card-title">Clinician Profile</h2>
+        <button type="button" id="doctor-profile-close" class="btn btn-outline btn-sm">&times;</button>
+      </div>
+      <div class="stack" style="gap:0.6rem;margin-bottom:1.15rem;">
+        <div><strong>Name:</strong> <span id="dp-name"></span></div>
+        <div><strong>Email:</strong> <span id="dp-email"></span></div>
+        <div><strong>Specialty:</strong> <span id="dp-spec"></span></div>
+        <div><strong>Registration No.:</strong> <span id="dp-reg"></span></div>
+      </div>
+      <button type="button" class="btn btn-danger-outline" data-doctor-logout>Sign Out of Doctor Portal</button>
+    </div>
+  </div>
+
+  <script src="doctor-portal.js"></script>
+</body>
+</html>

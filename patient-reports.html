@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Medical Reports — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="reports">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Offline PDF Notice</strong><br />Downloaded files cannot be remotely revoked.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">My Medical Reports</h1>
+            <p class="topbar-subtitle">Printable &amp; downloadable patient-verified report packets</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>Downloaded PDF Privacy &amp; Backend Status:</strong> Once a PDF report is downloaded or printed, that offline copy cannot be remotely revoked. Server-side PDF export will be added in the backend phase; for now, you can use your browser&rsquo;s Print / Save as PDF dialog below.
+        </div>
+
+        <div class="grid-2">
+          <div class="card no-print">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Available Summary Reports</h2>
+                <p class="card-subtitle">Prepared from your verified medical history</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Report</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Pre-Consultation Summary</strong><br /><span class="form-hint">Live browser preview</span></td>
+                    <td><span class="badge badge-teal">Ready to Print</span></td>
+                    <td><button type="button" id="print-report-btn" class="btn btn-primary btn-sm">Print / Save as PDF</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <a href="patient-complete-report.html" class="btn btn-primary">Open My Complete Medical Report &rarr;</a>
+              <a href="patient-sharing.html" class="btn btn-outline">Share via Time-Limited Link</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header no-print">
+              <h2 class="card-title">Printable Report Preview (A4 Layout)</h2>
+              <span class="badge badge-navy">Patient Verified</span>
+            </div>
+
+            <div class="card" style="padding:1.25rem;box-shadow:none;background:#fff;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:0.75rem;margin-bottom:0.9rem;">
+                <img src="assets/aarogya-logo.svg" alt="Aarogya" width="150" />
+                <div style="text-align:right;font-size:0.8rem;color:var(--text-muted);">
+                  <strong>Pre-Consultation Medical Summary</strong><br />
+                  Compiled from Patient-Provided Records
+                </div>
+              </div>
+              <div id="printable-report-content" style="font-size:0.94rem;"></div>
+              <p class="form-hint" style="margin:1rem 0 0;border-top:1px solid var(--border);padding-top:0.65rem;">
+                Notice: This summary contains patient-entered and patient-reviewed data only. It is not a medical diagnosis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

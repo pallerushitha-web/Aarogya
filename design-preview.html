@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarogya — Complete UI Visual Design Preview (22 Pages)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="design-preview.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       Visual Design Studio Switcher Bar
+       ====================================================================== -->
+  <header class="preview-bar" aria-label="Visual Design Preview Controls">
+    <div class="preview-bar-inner">
+      <div class="preview-bar-left">
+        <span class="preview-studio-pill">UI Visual Design Preview</span>
+        <span class="preview-current-label" id="preview-current-label">Page 1 of 22 &mdash; Patient Login</span>
+      </div>
+
+      <div class="preview-bar-controls">
+        <label for="screen-selector" class="sr-only" style="position:absolute;left:-9999px;">Jump to designed page</label>
+        <select id="screen-selector" class="preview-select" aria-label="Jump to designed page">
+          <optgroup label="A. Patient Authentication (1–3)">
+            <option value="patient-login">01. Patient Login</option>
+            <option value="patient-register">02. Patient Registration</option>
+            <option value="patient-forgot">03. Forgot Password</option>
+          </optgroup>
+          <optgroup label="B. Patient Portal (4–14)">
+            <option value="patient-dashboard">04. Patient Dashboard</option>
+            <option value="patient-profile">05. My Profile</option>
+            <option value="patient-history">06. My Medical History (9 Sections)</option>
+            <option value="patient-voice">07. Voice-Assisted Case Taking</option>
+            <option value="patient-documents">08. Medical Documents Upload</option>
+            <option value="patient-diagnostics">09. Diagnostic Records</option>
+            <option value="patient-timeline">10. Diagnostic Investigation Timeline</option>
+            <option value="patient-ai-summary">11. AI-Assisted Medical Summary Review</option>
+            <option value="patient-reports">12. My Medical Reports</option>
+            <option value="patient-sharing">13. Secure Record Sharing</option>
+            <option value="patient-consent">14. Consent and Privacy Settings</option>
+          </optgroup>
+          <optgroup label="C. Doctor Portal (15–21)">
+            <option value="doctor-login">15. Doctor Login</option>
+            <option value="doctor-dashboard">16. Doctor Dashboard</option>
+            <option value="doctor-records">17. Patient Records</option>
+            <option value="doctor-history-review">18. Patient Medical History Review</option>
+            <option value="doctor-diagnostic-viewer">19. Diagnostic Records Viewer</option>
+            <option value="doctor-notes">20. Doctor Notes and Verification</option>
+            <option value="doctor-access-history">21. Access History</option>
+          </optgroup>
+          <optgroup label="D. External Doctor Access (22)">
+            <option value="external-shared-report">22. Secure Shared Medical Report Page</option>
+          </optgroup>
+        </select>
+
+        <button type="button" id="prev-screen-btn" class="preview-btn">&larr; Prev</button>
+        <button type="button" id="next-screen-btn" class="preview-btn">Next &rarr;</button>
+        <button type="button" id="open-directory-btn" class="preview-btn preview-btn-gold">All 22 Screens</button>
+        <button type="button" id="preview-text-toggle" class="preview-btn" aria-pressed="false">A+ Text</button>
+        <a href="index.html" class="preview-btn">Landing Page</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       All 22 Screens Directory Modal
+       ====================================================================== -->
+  <div class="directory-backdrop" id="directory-modal" hidden>
+    <div class="directory-modal" role="dialog" aria-modal="true" aria-labelledby="directory-title">
+      <div class="directory-header">
+        <div>
+          <h2 id="directory-title">Aarogya Complete UI Visual Design (22 Screens)</h2>
+          <p class="card-subtitle">Click any screen below to inspect its visual layout. All data is fictional demonstration content.</p>
+        </div>
+        <button type="button" id="close-directory-btn" class="btn btn-outline btn-sm">Close &times;</button>
+      </div>
+
+      <div class="directory-groups">
+        <div class="directory-group">
+          <h3>A. Patient Authentication</h3>
+          <div class="directory-list">
+            <button type="button" class="directory-item" data-go-screen="patient-login"><span>01. Patient Login</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-register"><span>02. Patient Registration</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-forgot"><span>03. Forgot Password</span><span>&rarr;</span></button>
+          </div>
+        </div>
+
+        <div class="directory-group">
+          <h3>C. Doctor Portal &amp; D. External Access</h3>
+          <div class="directory-list">
+            <button type="button" class="directory-item" data-go-screen="doctor-login"><span>15. Doctor Login</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="doctor-dashboard"><span>16. Doctor Dashboard</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="doctor-records"><span>17. Patient Records</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="doctor-history-review"><span>18. Patient Medical History Review</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="doctor-diagnostic-viewer"><span>19. Diagnostic Records Viewer</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="doctor-notes"><span>20. Doctor Notes and Verification</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="doctor-access-history"><span>21. Access History</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="external-shared-report"><span>22. Secure Shared Medical Report Page</span><span>&rarr;</span></button>
+          </div>
+        </div>
+
+        <div class="directory-group" style="grid-column: 1 / -1;">
+          <h3>B. Patient Portal</h3>
+          <div class="directory-list" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <button type="button" class="directory-item" data-go-screen="patient-dashboard"><span>04. Patient Dashboard</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-profile"><span>05. My Profile</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-history"><span>06. My Medical History (9 Sections)</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-voice"><span>07. Voice-Assisted Case Taking</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-documents"><span>08. Medical Documents Upload</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-diagnostics"><span>09. Diagnostic Records</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-timeline"><span>10. Diagnostic Investigation Timeline</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-ai-summary"><span>11. AI-Assisted Medical Summary Review</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-reports"><span>12. My Medical Reports</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-sharing"><span>13. Secure Record Sharing</span><span>&rarr;</span></button>
+            <button type="button" class="directory-item" data-go-screen="patient-consent"><span>14. Consent and Privacy Settings</span><span>&rarr;</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 01: PATIENT LOGIN
+       ====================================================================== -->
+  <section class="screen-view is-active" data-screen="patient-login">
+    <div class="auth-page">
+      <div class="auth-shell">
+        <aside class="auth-aside">
+          <div>
+            <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="210" height="59" />
+            <h1>Welcome Back to Your Health Record</h1>
+            <p>Your Health. Your History. Your Care. Sign in calmly to review your history, upload new reports, or share a temporary link with your doctor.</p>
+            <ul class="auth-aside-list">
+              <li>Large, readable text &amp; simple steps</li>
+              <li>Supports family or clinic-staff assisted access</li>
+              <li>Remember to sign out on shared computers</li>
+            </ul>
+          </div>
+          <div class="auth-aside-footer">
+            Not for emergencies. For severe or sudden symptoms, please seek immediate hospital care.
+          </div>
+        </aside>
+
+        <div class="auth-main">
+          <div class="auth-main-header">
+            <span class="badge badge-gold">Visual Preview &bull; No Live Auth</span>
+            <select class="select" style="width:auto;min-height:38px;font-size:0.85rem;" aria-label="Language selector preview">
+              <option>English</option>
+              <option disabled>Hindi (Planned)</option>
+              <option disabled>Tamil (Planned)</option>
+            </select>
+          </div>
+
+          <h2>Patient Login</h2>
+          <p class="auth-subtext">Sign in with your registered mobile number or email address.</p>
+
+          <form class="stack" onsubmit="return false;">
+            <div class="form-field">
+              <label class="form-label" for="p-login-id">Mobile Number or Email</label>
+              <input id="p-login-id" class="input" type="text" value="meera.nair@example.com" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="p-login-pass">Password</label>
+              <input id="p-login-pass" class="input" type="password" value="••••••••••••" />
+            </div>
+
+            <div class="form-field">
+              <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;color:var(--navy);">
+                <input type="checkbox" /> I am using a shared or clinic computer (auto-signout reminder)
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg" data-go-screen="patient-dashboard">
+              Preview Patient Dashboard &rarr;
+            </button>
+          </form>
+
+          <div class="auth-links-row">
+            <button type="button" class="text-link-btn" data-go-screen="patient-forgot">Forgot Password?</button>
+            <button type="button" class="text-link-btn" data-go-screen="patient-register">New to Aarogya? Create Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 02: PATIENT REGISTRATION
+       ====================================================================== -->
+  <section class="screen-view" data-screen="patient-register">
+    <div class="auth-page">
+      <div class="auth-shell">
+        <aside class="auth-aside">
+          <div>
+            <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="210" height="59" />
+            <h1>Create Your Personal Aarogya Account</h1>
+            <p>Set up your digital medical history folder in a few clear steps. You can also register on behalf of an elderly parent or with assistance from clinic staff.</p>
+            <ul class="auth-aside-list">
+              <li>Guided 9-section medical history</li>
+              <li>You control every share link &amp; consent toggle</li>
+              <li>Save drafts if your internet connection drops</li>
+            </ul>
+          </div>
+          <div class="auth-aside-footer">
+            Visual Design Preview &bull; Fictional sample form data shown.
+          </div>
+        </aside>
+
+        <div class="auth-main">
+          <div class="auth-main-header">
+            <span class="badge badge-gold">Visual Preview &bull; Registration</span>
+            <button type="button" class="text-link-btn" data-go-screen="patient-login">Back to Login</button>
+          </div>
+
+          <h2>Patient Registration</h2>
+          <p class="auth-subtext">Enter basic details to begin organising your health records.</p>
+
+          <form class="form-grid" onsubmit="return false;">
+            <div class="form-field">
+              <label class="form-label" for="reg-name">Full Name</label>
+              <input id="reg-name" class="input" type="text" value="Meera Nair" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reg-dob">Year of Birth / Age</label>
+              <input id="reg-dob" class="input" type="text" value="1964 (62 years)" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reg-phone">Mobile Number</label>
+              <input id="reg-phone" class="input" type="tel" value="+91 98XXX XXX42" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reg-lang">Preferred Language</label>
+              <select id="reg-lang" class="select">
+                <option selected>English</option>
+                <option disabled>Hindi (Planned)</option>
+                <option disabled>Malayalam (Planned)</option>
+                <option disabled>Marathi (Planned)</option>
+              </select>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label class="form-label" for="reg-mode">Account Setup Mode</label>
+              <select id="reg-mode" class="select">
+                <option selected>Self-managed by patient</option>
+                <option>Assisted by family caregiver</option>
+                <option>Staff-assisted entry (no personal smartphone)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reg-pass">Create Password</label>
+              <input id="reg-pass" class="input" type="password" value="••••••••••••" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reg-pass2">Confirm Password</label>
+              <input id="reg-pass2" class="input" type="password" value="••••••••••••" />
+            </div>
+
+            <div class="form-field form-field-full">
+              <label style="display:flex;align-items:flex-start;gap:0.55rem;font-size:0.88rem;color:var(--navy);">
+                <input type="checkbox" checked /> I understand Aarogya helps organise medical history and does not provide medical diagnosis or emergency care.
+              </label>
+            </div>
+
+            <div class="form-field form-field-full">
+              <button type="button" class="btn btn-primary btn-lg" data-go-screen="patient-dashboard">
+                Create Account &amp; Preview Dashboard &rarr;
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 03: FORGOT PASSWORD
+       ====================================================================== -->
+  <section class="screen-view" data-screen="patient-forgot">
+    <div class="auth-page">
+      <div class="auth-shell">
+        <aside class="auth-aside">
+          <div>
+            <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="210" height="59" />
+            <h1>Recover Access Safely</h1>
+            <p>Forgot your password? Follow clear, calm verification steps to regain access to your medical history without losing any saved records.</p>
+          </div>
+          <div class="auth-aside-footer">
+            Your medical documents and consent rules remain locked during password recovery.
+          </div>
+        </aside>
+
+        <div class="auth-main">
+          <div class="auth-main-header">
+            <span class="badge badge-gold">Visual Preview &bull; Recovery</span>
+            <button type="button" class="text-link-btn" data-go-screen="patient-login">Back to Login</button>
+          </div>
+
+          <h2>Forgot Password</h2>
+          <p class="auth-subtext">Enter your registered mobile number or email to receive a one-time recovery code.</p>
+
+          <form class="stack" onsubmit="return false;">
+            <div class="form-field">
+              <label class="form-label" for="fp-contact">Registered Mobile Number or Email</label>
+              <input id="fp-contact" class="input" type="text" value="meera.nair@example.com" />
+            </div>
+
+            <div class="card" style="background-color:var(--bg);box-shadow:none;">
+              <p class="form-label" style="margin:0 0 0.45rem;">Step 2 Preview: Verification Code &amp; New Password</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="fp-otp">6-Digit Recovery Code</label>
+                  <input id="fp-otp" class="input" type="text" value="482 910" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="fp-new">New Password</label>
+                  <input id="fp-new" class="input" type="password" value="••••••••••••" />
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg" data-go-screen="patient-login">
+              Return to Patient Login (Demo)
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREENS 04–14: PATIENT PORTAL SHELL (Consistent Sidebar + Topbar)
+       ====================================================================== -->
+  <section class="screen-view" id="patient-portal-shell" data-portal-group="patient">
+    <div class="portal-shell">
+      <aside class="portal-sidebar" aria-label="Patient Portal Navigation">
+        <div class="sidebar-brand">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+          <span class="sidebar-role-tag">Patient</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <span class="sidebar-section-label">Overview</span>
+          <button type="button" class="sidebar-link" data-go-screen="patient-dashboard"><span>Dashboard</span><span>04</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="patient-profile"><span>My Profile</span><span>05</span></button>
+
+          <span class="sidebar-section-label">Case Taking &amp; Records</span>
+          <button type="button" class="sidebar-link" data-go-screen="patient-history"><span>My Medical History</span><span>06</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="patient-voice"><span>Voice Case Taking</span><span>07</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="patient-documents"><span>Medical Documents</span><span>08</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="patient-diagnostics"><span>Diagnostic Records</span><span>09</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="patient-timeline"><span>Investigation Timeline</span><span>10</span></button>
+
+          <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+          <button type="button" class="sidebar-link" data-go-screen="patient-ai-summary"><span>AI Summary Review</span><span>11</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="patient-reports"><span>My Medical Reports</span><span>12</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="patient-sharing"><span>Secure Sharing</span><span>13</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="patient-consent"><span>Consent &amp; Privacy</span><span>14</span></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>Assisted Mode Ready</strong><br />
+          Clear fonts &amp; draft saving designed for elderly users.<br /><br />
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;" data-go-screen="patient-login">Sign Out (Preview)</button>
+        </div>
+      </aside>
+
+      <div class="portal-main">
+        <div class="portal-topbar">
+          <div class="topbar-left">
+            <div>
+              <h1 class="topbar-title" id="patient-topbar-title">Patient Dashboard</h1>
+              <p class="topbar-subtitle" id="patient-topbar-subtitle">Welcome back, Meera Nair &bull; Visual Preview</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <div class="notif-chip" title="Notification area preview">
+              <span class="notif-dot" aria-hidden="true"></span>
+              <span>2 Notifications: OCR review pending</span>
+            </div>
+            <button type="button" class="profile-chip" style="cursor:pointer;" data-go-screen="patient-profile">
+              <span class="avatar-circle">MN</span>
+              <span class="profile-meta">
+                <span class="profile-name">Meera Nair (Fictional)</span>
+                <span class="profile-id">Patient ID: ARG-P-1042</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="portal-content">
+          <div class="demo-banner">
+            <strong>Visual Design Preview:</strong> Forms, uploads, voice capture, AI summary, and sharing controls on this screen use fictional demonstration data and are not connected to a backend yet.
+          </div>
+
+          <!-- SCREEN 04: PATIENT DASHBOARD -->
+          <div class="portal-page" data-screen="patient-dashboard">
+            <div class="welcome-banner">
+              <div>
+                <h2>Namaste, Meera Nair</h2>
+                <p>Your health history is 7 of 9 sections complete. Take your time reviewing your prescriptions and summary before Thursday&rsquo;s visit.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                <button type="button" class="btn btn-primary" data-go-screen="patient-history">Continue History</button>
+                <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.35);" data-go-screen="patient-sharing">Share With Doctor</button>
+              </div>
+            </div>
+
+            <div class="emergency-strip">
+              <strong>Emergency Guidance:</strong> Aarogya is for organising medical records, not emergency care. If you have chest pain, sudden breathlessness, or severe dizziness, call emergency services or visit the nearest hospital immediately.
+            </div>
+
+            <div class="grid-4" style="margin-bottom:1.35rem;">
+              <div class="kpi-card">
+                <p class="kpi-label">Medical History Progress</p>
+                <p class="kpi-value">7 / 9</p>
+                <p class="kpi-note">2 sections remaining</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Uploaded Documents</p>
+                <p class="kpi-value">6 Files</p>
+                <p class="kpi-note">1 OCR text needs your check</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Diagnostic Scans</p>
+                <p class="kpi-value">4 Records</p>
+                <p class="kpi-note">Originals safely preserved</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Active Share Links</p>
+                <p class="kpi-value">1 Link</p>
+                <p class="kpi-note">Expires in 18 hours</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Easy Next Steps</h2>
+                    <p class="card-subtitle">Large, clear buttons to help you prepare</p>
+                  </div>
+                </div>
+                <div class="stack" style="gap:0.75rem;">
+                  <button type="button" class="btn btn-outline" style="justify-content:space-between;" data-go-screen="patient-voice">
+                    <span>Speak Your Symptoms (Voice Case Taking)</span><span>&rarr;</span>
+                  </button>
+                  <button type="button" class="btn btn-outline" style="justify-content:space-between;" data-go-screen="patient-documents">
+                    <span>Upload Prescription or Lab Report</span><span>&rarr;</span>
+                  </button>
+                  <button type="button" class="btn btn-outline" style="justify-content:space-between;" data-go-screen="patient-ai-summary">
+                    <span>Review &amp; Confirm AI Medical Summary</span><span>&rarr;</span>
+                  </button>
+                  <button type="button" class="btn btn-outline" style="justify-content:space-between;" data-go-screen="patient-reports">
+                    <span>Download / Print PDF Health Summary</span><span>&rarr;</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Recent Activity &amp; Reminders</h2>
+                    <p class="card-subtitle">Source &amp; date shown for every entry</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Item</th><th>Status</th><th>Date</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>HbA1c Blood Lab Report.pdf</td>
+                        <td><span class="badge badge-gold">Check OCR Text</span></td>
+                        <td>14 Oct 2026</td>
+                      </tr>
+                      <tr>
+                        <td>Drug &amp; Allergy History</td>
+                        <td><span class="badge badge-teal">Patient Verified</span></td>
+                        <td>12 Oct 2026</td>
+                      </tr>
+                      <tr>
+                        <td>Knee X-Ray (Left)</td>
+                        <td><span class="badge badge-navy">Original Stored</span></td>
+                        <td>02 Sep 2026</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 05: MY PROFILE -->
+          <div class="portal-page" data-screen="patient-profile">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Personal Information</h2>
+                    <p class="card-subtitle">Fictional patient profile details</p>
+                  </div>
+                  <span class="badge badge-teal">Profile Active</span>
+                </div>
+                <form class="form-grid" onsubmit="return false;">
+                  <div class="form-field">
+                    <label class="form-label" for="prof-name">Full Name</label>
+                    <input id="prof-name" class="input" value="Meera Nair" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="prof-age">Age / Date of Birth</label>
+                    <input id="prof-age" class="input" value="62 yrs (18 May 1964)" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="prof-gender">Gender</label>
+                    <select id="prof-gender" class="select">
+                      <option selected>Female</option>
+                      <option>Male</option>
+                      <option>Other / Prefer not to say</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="prof-blood">Blood Group (if known)</label>
+                    <select id="prof-blood" class="select">
+                      <option selected>O Positive (O+)</option>
+                      <option>I don&rsquo;t know</option>
+                    </select>
+                  </div>
+                  <div class="form-field form-field-full">
+                    <label class="form-label" for="prof-emergency">Emergency / Family Contact</label>
+                    <input id="prof-emergency" class="input" value="Rohan Nair (Son) &bull; +91 98XXX XXX19" />
+                  </div>
+                  <div class="form-field form-field-full">
+                    <button type="button" class="btn btn-primary">Save Profile Changes (Preview)</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Language &amp; Accessibility Settings</h2>
+                    <p class="card-subtitle">Tailored for comfort and shared-device safety</p>
+                  </div>
+                </div>
+                <div class="stack">
+                  <div class="form-field">
+                    <label class="form-label" for="prof-lang">Interface &amp; Case-Taking Language</label>
+                    <select id="prof-lang" class="select">
+                      <option selected>English</option>
+                      <option disabled>Hindi (Planned Multilingual Support)</option>
+                      <option disabled>Malayalam (Planned Multilingual Support)</option>
+                      <option disabled>Tamil (Planned Multilingual Support)</option>
+                    </select>
+                    <span class="form-hint">Future releases will allow voice prompts and summaries in regional Indian languages.</span>
+                  </div>
+                  <div class="toggle-row">
+                    <div>
+                      <strong>Assisted Entry Indicator</strong>
+                      <div class="form-hint">Show whether entries were typed by patient, caregiver, or clinic staff.</div>
+                    </div>
+                    <button type="button" class="switch-pill" aria-checked="true" aria-label="Assisted Entry Indicator"></button>
+                  </div>
+                  <div class="toggle-row">
+                    <div>
+                      <strong>Auto-Save Drafts Offline</strong>
+                      <div class="form-hint">Keep unfinished forms safe when internet connectivity is weak.</div>
+                    </div>
+                    <button type="button" class="switch-pill" aria-checked="true" aria-label="Auto-Save Drafts Offline"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 06: MY MEDICAL HISTORY (9 CLINICAL SECTIONS STEPPER) -->
+          <div class="portal-page" data-screen="patient-history">
+            <div class="card" style="margin-bottom:1.25rem;">
+              <div class="card-header" style="margin-bottom:0.4rem;">
+                <div>
+                  <h2 class="card-title">Nine-Section Digital Medical History</h2>
+                  <p class="card-subtitle">Step-by-step guided entry. You may click any section below to inspect its form preview.</p>
+                </div>
+                <span class="badge badge-teal" id="history-progress-badge">Section 1 of 9</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="history-progress-fill" style="width:11.1%;"></div>
+              </div>
+
+              <div class="stepper-tabs" role="tablist" aria-label="Nine Medical History Sections">
+                <button type="button" class="step-tab is-active" data-history-step="1"><span>1. Presenting Complaints</span><span class="badge badge-teal">Done</span></button>
+                <button type="button" class="step-tab" data-history-step="2"><span>2. History of Present Illness</span><span class="badge badge-teal">Done</span></button>
+                <button type="button" class="step-tab" data-history-step="3"><span>3. Past Medical History</span><span class="badge badge-teal">Done</span></button>
+                <button type="button" class="step-tab" data-history-step="4"><span>4. Past Surgical History</span><span class="badge badge-teal">Done</span></button>
+                <button type="button" class="step-tab" data-history-step="5"><span>5. Drug History</span><span class="badge badge-teal">Done</span></button>
+                <button type="button" class="step-tab" data-history-step="6"><span>6. Allergy History</span><span class="badge badge-teal">Done</span></button>
+                <button type="button" class="step-tab" data-history-step="7"><span>7. Family History</span><span class="badge badge-gold">Unknown</span></button>
+                <button type="button" class="step-tab" data-history-step="8"><span>8. Personal History</span><span class="badge badge-navy">Draft</span></button>
+                <button type="button" class="step-tab" data-history-step="9"><span>9. Review of Systems</span><span class="badge badge-navy">Pending</span></button>
+              </div>
+            </div>
+
+            <div class="card">
+              <!-- Step 1 -->
+              <div class="history-step-panel is-active" data-history-panel="1">
+                <div class="card-header">
+                  <div><h3 class="card-title">1. Presenting Complaints</h3><p class="card-subtitle">What brings you to see the doctor today?</p></div>
+                  <span class="badge badge-navy">Source: Patient Entry &bull; 12 Oct 2026</span>
+                </div>
+                <div class="form-grid">
+                  <div class="form-field form-field-full">
+                    <label class="form-label">Main Concern &amp; Duration</label>
+                    <textarea class="textarea">Pain and stiffness in left knee for the past 3 weeks, especially while climbing stairs. Mild morning fatigue.</textarea>
+                  </div>
+                  <div class="form-field form-field-full">
+                    <span class="form-label">If unsure or not applicable:</span>
+                    <div class="quick-unknown-row">
+                      <button type="button" class="pill-choice">I don&rsquo;t know</button>
+                      <button type="button" class="pill-choice">Not applicable</button>
+                      <button type="button" class="pill-choice">Information unavailable</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="history-step-panel" data-history-panel="2">
+                <div class="card-header">
+                  <div><h3 class="card-title">2. History of Present Illness</h3><p class="card-subtitle">How the symptoms started, changed, and what relieves or worsens them</p></div>
+                  <span class="badge badge-navy">Source: Voice Transcript (Edited) &bull; 12 Oct 2026</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Symptom Progression</label>
+                  <textarea class="textarea">Started gradually after a long walk last month. Pain increases in the evening and eases slightly with rest and warm compress. No fever or swelling.</textarea>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="history-step-panel" data-history-panel="3">
+                <div class="card-header">
+                  <div><h3 class="card-title">3. Past Medical History</h3><p class="card-subtitle">Long-term or previous medical conditions</p></div>
+                  <span class="badge badge-navy">Source: Patient + Lab Report &bull; 14 Oct 2026</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Known Conditions</label>
+                  <textarea class="textarea">Type 2 Diabetes Mellitus (diagnosed 2018), mild hypertension (controlled on medication). No history of asthma or heart disease.</textarea>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="history-step-panel" data-history-panel="4">
+                <div class="card-header">
+                  <div><h3 class="card-title">4. Past Surgical History</h3><p class="card-subtitle">Previous operations or hospital procedures</p></div>
+                  <span class="badge badge-navy">Source: Discharge Summary &bull; 10 Oct 2026</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Surgeries &amp; Year</label>
+                  <textarea class="textarea">Right eye cataract surgery (2022, uneventful recovery). No orthopaedic or abdominal surgeries.</textarea>
+                </div>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="history-step-panel" data-history-panel="5">
+                <div class="card-header">
+                  <div><h3 class="card-title">5. Drug History</h3><p class="card-subtitle">Current and recent prescription, OTC, or traditional medicines</p></div>
+                  <span class="badge badge-navy">Source: Prescription OCR (Reviewed) &bull; 11 Oct 2026</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Current Medications</label>
+                  <textarea class="textarea">Metformin 500 mg once daily after breakfast; Amlodipine 5 mg once daily in the morning; Vitamin D3 weekly supplement.</textarea>
+                </div>
+              </div>
+
+              <!-- Step 6 -->
+              <div class="history-step-panel" data-history-panel="6">
+                <div class="card-header">
+                  <div><h3 class="card-title">6. Allergy History</h3><p class="card-subtitle">Medicine, food, latex, or contrast dye allergies</p></div>
+                  <span class="badge badge-danger">Important Safety Section</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Recorded Allergies</label>
+                  <textarea class="textarea">Sulfa antibiotics (developed skin rash in 2015). No known food or contrast allergies.</textarea>
+                </div>
+              </div>
+
+              <!-- Step 7 -->
+              <div class="history-step-panel" data-history-panel="7">
+                <div class="card-header">
+                  <div><h3 class="card-title">7. Family History</h3><p class="card-subtitle">Relevant conditions in parents or siblings</p></div>
+                  <span class="badge badge-gold">Marked: Information Unavailable</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Family Medical Background</label>
+                  <textarea class="textarea">Mother had arthritis. Father&rsquo;s cardiac history: Information unavailable.</textarea>
+                  <div class="quick-unknown-row">
+                    <button type="button" class="pill-choice">I don&rsquo;t know</button>
+                    <button type="button" class="pill-choice">Not applicable</button>
+                    <button type="button" class="pill-choice is-selected">Information unavailable</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 8 -->
+              <div class="history-step-panel" data-history-panel="8">
+                <div class="card-header">
+                  <div><h3 class="card-title">8. Personal History</h3><p class="card-subtitle">Sleep, diet, mobility, smoking/alcohol, and daily routine</p></div>
+                  <span class="badge badge-navy">Draft Saved Locally</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Lifestyle &amp; Daily Routine</label>
+                  <textarea class="textarea">Vegetarian diet, non-smoker, no alcohol. Walks 15 minutes daily; sleep interrupted occasionally by knee discomfort.</textarea>
+                </div>
+              </div>
+
+              <!-- Step 9 -->
+              <div class="history-step-panel" data-history-panel="9">
+                <div class="card-header">
+                  <div><h3 class="card-title">9. Review of Systems</h3><p class="card-subtitle">Quick check across body systems so nothing is missed</p></div>
+                  <span class="badge badge-navy">Pending Confirmation</span>
+                </div>
+                <div class="form-grid">
+                  <div class="form-field"><label class="form-label">Chest / Breathing</label><select class="select"><option>No symptoms reported</option><option>I don&rsquo;t know</option></select></div>
+                  <div class="form-field"><label class="form-label">Digestion / Appetite</label><select class="select"><option>Normal appetite</option><option>Not applicable</option></select></div>
+                  <div class="form-field"><label class="form-label">Vision / Hearing</label><select class="select"><option>Uses reading glasses</option></select></div>
+                  <div class="form-field"><label class="form-label">Joints / Mobility</label><select class="select"><option>Left knee pain</option></select></div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;margin-top:1.35rem;padding-top:1rem;border-top:1px solid var(--border);">
+                <button type="button" class="btn btn-outline" id="history-prev-btn">&larr; Previous Section</button>
+                <div style="display:flex;gap:0.65rem;">
+                  <button type="button" class="btn btn-outline">Save Draft (Preview)</button>
+                  <button type="button" class="btn btn-primary" id="history-next-btn">Next Section &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 07: VOICE-ASSISTED CASE TAKING -->
+          <div class="portal-page" data-screen="patient-voice">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Guided Voice Assistant</h2>
+                    <p class="card-subtitle">Speak naturally &mdash; speech errors can always be edited</p>
+                  </div>
+                  <select class="select" style="width:auto;min-height:38px;font-size:0.85rem;" aria-label="Voice language">
+                    <option>English (India)</option>
+                    <option disabled>Hindi (Planned)</option>
+                  </select>
+                </div>
+
+                <div class="voice-stage">
+                  <div class="mic-ring" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="2" width="6" height="11" rx="3" />
+                      <path d="M5 10a7 7 0 0 0 14 0" />
+                      <path d="M12 17v5M8 22h8" />
+                    </svg>
+                  </div>
+                  <h3 style="margin:0 0 0.35rem;color:var(--navy);">Prompt: &ldquo;When did your knee pain start, and what makes it better or worse?&rdquo;</h3>
+                  <div class="waveform-bars" aria-hidden="true">
+                    <span style="height:12px;"></span><span style="height:24px;"></span><span style="height:18px;"></span><span style="height:30px;"></span><span style="height:16px;"></span><span style="height:22px;"></span><span style="height:10px;"></span>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+                    <button type="button" class="btn btn-primary">Tap to Speak (Preview)</button>
+                    <button type="button" class="btn btn-outline" data-go-screen="patient-history">Switch to Typing</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Review &amp; Edit Speech Transcript</h2>
+                    <p class="card-subtitle">Fix any misheard words before saving to your history</p>
+                  </div>
+                  <span class="badge badge-gold">Editable Transcript</span>
+                </div>
+                <div class="form-field" style="margin-bottom:1rem;">
+                  <label class="form-label" for="voice-transcript">Captured Speech Text (Demonstration)</label>
+                  <textarea id="voice-transcript" class="textarea" style="min-height:155px;">My left knee started aching about three weeks ago after climbing the apartment stairs. Warm water compress helps a little. I take Metformin 500 mg daily.</textarea>
+                  <span class="form-hint">Check medicine names and numbers carefully &mdash; speech recognition can mishear dosages.</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:flex-end;">
+                  <button type="button" class="btn btn-outline">Mark &ldquo;I Don&rsquo;t Know&rdquo;</button>
+                  <button type="button" class="btn btn-primary" data-go-screen="patient-history">Save to History Section 2 (Preview)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 08: MEDICAL DOCUMENTS UPLOAD -->
+          <div class="portal-page" data-screen="patient-documents">
+            <div class="stack">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Upload Medical Documents</h2>
+                    <p class="card-subtitle">Prescriptions, laboratory reports, and discharge summaries</p>
+                  </div>
+                  <span class="badge badge-teal">OCR Text Review Included</span>
+                </div>
+
+                <div class="grid-2">
+                  <div class="upload-dropzone">
+                    <p style="margin:0 0 0.5rem;font-weight:700;color:var(--navy);font-size:1.05rem;">Select or Drag Document File Here</p>
+                    <p class="form-hint" style="margin:0 0 1rem;">Supports PDF, JPG, PNG &bull; Draft queue handles slow internet</p>
+                    <button type="button" class="btn btn-primary">Choose File (Preview)</button>
+                  </div>
+
+                  <div class="stack" style="gap:0.75rem;">
+                    <div class="form-field">
+                      <label class="form-label" for="doc-cat">Document Category</label>
+                      <select id="doc-cat" class="select">
+                        <option selected>Laboratory Report</option>
+                        <option>Prescription</option>
+                        <option>Discharge Summary</option>
+                        <option>Other Clinical Document</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="doc-date">Document Date</label>
+                      <input id="doc-date" class="input" type="text" value="14 Oct 2026" />
+                    </div>
+                    <div class="demo-banner" style="margin:0;">
+                      <strong>Duplicate Check Example:</strong> &ldquo;A report with similar date (14 Oct 2026) already exists. Please confirm if this is a new upload.&rdquo;
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Uploaded Documents &amp; OCR Text Verification</h2>
+                    <p class="card-subtitle">Always verify extracted text to correct OCR scanning errors</p>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="card" style="background:var(--bg);box-shadow:none;">
+                    <div class="card-header" style="margin-bottom:0.5rem;">
+                      <strong>HbA1c_Blood_Report_Oct2026.pdf</strong>
+                      <span class="badge badge-gold">Needs OCR Review</span>
+                    </div>
+                    <p class="form-hint" style="margin:0 0 0.65rem;">Category: Laboratory Report &bull; Date: 14 Oct 2026 &bull; Source: Patient Upload</p>
+                    <label class="form-label" style="font-size:0.84rem;">Extracted OCR Text (Editable Preview):</label>
+                    <textarea class="textarea" style="min-height:95px;">HbA1c: 6.9% | Fasting Glucose: 118 mg/dL | Lab: City Diagnostics (Fictional)</textarea>
+                    <div style="margin-top:0.65rem;display:flex;gap:0.5rem;">
+                      <button type="button" class="btn btn-primary btn-sm">Confirm OCR Text</button>
+                      <button type="button" class="btn btn-outline btn-sm">View File Preview</button>
+                    </div>
+                  </div>
+
+                  <div class="card" style="background:var(--bg);box-shadow:none;">
+                    <div class="card-header" style="margin-bottom:0.5rem;">
+                      <strong>Cardiology_Rx_Sep2026.jpg</strong>
+                      <span class="badge badge-teal">OCR Verified</span>
+                    </div>
+                    <p class="form-hint" style="margin:0 0 0.65rem;">Category: Prescription &bull; Date: 18 Sep 2026 &bull; Source: Patient Upload</p>
+                    <label class="form-label" style="font-size:0.84rem;">Verified Extracted Text:</label>
+                    <textarea class="textarea" style="min-height:95px;">Tab. Metformin 500mg OD after breakfast; Tab. Amlodipine 5mg OD morning.</textarea>
+                    <div style="margin-top:0.65rem;display:flex;gap:0.5rem;">
+                      <button type="button" class="btn btn-outline btn-sm">Edit Text</button>
+                      <button type="button" class="btn btn-outline btn-sm">View File Preview</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 09: DIAGNOSTIC RECORDS -->
+          <div class="portal-page" data-screen="patient-diagnostics">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Add Diagnostic Record</h2>
+                    <p class="card-subtitle">MRI, CT, X-ray, ultrasound, ECG &amp; other scans</p>
+                  </div>
+                  <span class="badge badge-navy">Originals Preserved</span>
+                </div>
+
+                <form class="form-grid" onsubmit="return false;">
+                  <div class="form-field">
+                    <label class="form-label" for="diag-type">Investigation Type</label>
+                    <select id="diag-type" class="select">
+                      <option selected>X-Ray</option>
+                      <option>MRI</option>
+                      <option>CT Scan</option>
+                      <option>Ultrasound</option>
+                      <option>ECG</option>
+                      <option>Other Investigation</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="diag-part">Body Part / Region</label>
+                    <input id="diag-part" class="input" value="Left Knee (AP & Lateral)" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="diag-scan-date">Scan Date</label>
+                    <input id="diag-scan-date" class="input" value="02 Sep 2026" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="diag-rep-date">Report Date</label>
+                    <input id="diag-rep-date" class="input" value="03 Sep 2026" />
+                  </div>
+                  <div class="form-field form-field-full">
+                    <div class="demo-banner" style="margin:0;">
+                      Large MRI/CT DICOM archives are planned to be stored separately from lightweight PDF previews, and Aarogya never invents automated scan interpretations.
+                    </div>
+                  </div>
+                  <div class="form-field form-field-full">
+                    <button type="button" class="btn btn-primary">Save Diagnostic Entry (Preview)</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Scan &amp; Report Preview Area</h2>
+                    <p class="card-subtitle">Left Knee X-Ray &bull; Scan: 02 Sep 2026 &bull; Report: 03 Sep 2026</p>
+                  </div>
+                  <span class="badge badge-teal">Original + PDF Linked</span>
+                </div>
+
+                <div class="scan-frame">
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+                    <span>MODALITY: X-RAY (LEFT KNEE)</span>
+                    <span>ORIGINAL ARCHIVE PRESERVED</span>
+                  </div>
+                  <div class="scan-frame-visual">
+                    <div style="text-align:center;">
+                      <svg viewBox="0 0 120 80" width="120" height="80" fill="none" stroke="#85C7BE" stroke-width="1.6" style="margin:0 auto 0.5rem;">
+                        <rect x="8" y="8" width="104" height="64" rx="6" stroke-opacity="0.5" />
+                        <path d="M50 18 C52 34, 48 38, 60 40 C72 38, 68 34, 70 18" />
+                        <path d="M48 62 C50 48, 54 45, 60 45 C66 45, 70 48, 72 62" />
+                        <ellipse cx="60" cy="42" rx="14" ry="5" stroke="#C9A44C" stroke-dasharray="3 2" />
+                      </svg>
+                      <div style="font-size:0.86rem;font-weight:600;">Diagnostic Image Frame (Visual Placeholder)</div>
+                      <div style="font-size:0.78rem;opacity:0.75;">Radiologist PDF report stored alongside original scan</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-primary">Open Report PDF (Preview)</button>
+                    <button type="button" class="btn btn-sm btn-outline" style="background:transparent;color:#fff;border-color:#4B6B88;">Original File (18.4 MB)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 10: DIAGNOSTIC INVESTIGATION TIMELINE -->
+          <div class="portal-page" data-screen="patient-timeline">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Chronological Diagnostic Investigation Timeline</h2>
+                  <p class="card-subtitle">All scans and lab investigations arranged newest to oldest with source &amp; date</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+                  <button type="button" class="btn btn-sm btn-primary">All (4)</button>
+                  <button type="button" class="btn btn-sm btn-outline">MRI / CT</button>
+                  <button type="button" class="btn btn-sm btn-outline">X-Ray</button>
+                  <button type="button" class="btn btn-sm btn-outline">ECG</button>
+                  <button type="button" class="btn btn-sm btn-outline">Lab</button>
+                </div>
+              </div>
+
+              <div class="timeline-list">
+                <article class="timeline-item">
+                  <div class="card-header" style="margin-bottom:0.4rem;">
+                    <strong>HbA1c &amp; Lipid Profile (Laboratory)</strong>
+                    <span class="badge badge-teal">14 Oct 2026</span>
+                  </div>
+                  <p class="card-subtitle" style="margin:0 0 0.5rem;">Source: Patient Upload &bull; Status: OCR Review Pending &bull; City Diagnostics (Fictional)</p>
+                  <button type="button" class="btn btn-sm btn-outline" data-go-screen="patient-documents">Inspect Document</button>
+                </article>
+
+                <article class="timeline-item">
+                  <div class="card-header" style="margin-bottom:0.4rem;">
+                    <strong>X-Ray &mdash; Left Knee (AP / Lateral)</strong>
+                    <span class="badge badge-navy">Scan: 02 Sep 2026 &bull; Report: 03 Sep 2026</span>
+                  </div>
+                  <p class="card-subtitle" style="margin:0 0 0.5rem;">Original scan stored separately (18.4 MB) + Radiologist PDF preview attached</p>
+                  <button type="button" class="btn btn-sm btn-outline" data-go-screen="patient-diagnostics">Open Scan Record</button>
+                </article>
+
+                <article class="timeline-item">
+                  <div class="card-header" style="margin-bottom:0.4rem;">
+                    <strong>12-Lead Resting ECG</strong>
+                    <span class="badge badge-navy">Scan: 19 Jun 2026 &bull; Report: 19 Jun 2026</span>
+                  </div>
+                  <p class="card-subtitle" style="margin:0;">Routine pre-checkup ECG &bull; Original waveform PDF preserved</p>
+                </article>
+
+                <article class="timeline-item">
+                  <div class="card-header" style="margin-bottom:0.4rem;">
+                    <strong>Ultrasound Abdomen &amp; Pelvis</strong>
+                    <span class="badge badge-navy">Scan: 11 Jan 2026 &bull; Report: 12 Jan 2026</span>
+                  </div>
+                  <p class="card-subtitle" style="margin:0;">Source: Clinic Assisted Upload &bull; Verified by patient</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 11: AI-ASSISTED MEDICAL SUMMARY REVIEW -->
+          <div class="portal-page" data-screen="patient-ai-summary">
+            <div class="card" style="margin-bottom:1.25rem;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">AI-Assisted Structured Medical Summary</h2>
+                  <p class="card-subtitle">Compiled strictly from patient-provided and verified records &mdash; no invented clinical claims</p>
+                </div>
+                <div style="display:flex;gap:0.6rem;">
+                  <span class="badge badge-gold">1 Section Needs Review</span>
+                  <button type="button" class="btn btn-primary btn-sm" data-go-screen="patient-reports">Approve &amp; Preview PDF</button>
+                </div>
+              </div>
+              <p class="form-hint" style="margin:0;">Please read each section carefully. You can edit any wording before doctors see it.</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Presenting Summary &amp; History</h3>
+                  <span class="badge badge-teal">Patient Verified</span>
+                </div>
+                <p style="margin:0 0 0.75rem;">
+                  62-year-old female presenting with 3 weeks of progressive left knee pain and stiffness on stair climbing. Background of Type 2 Diabetes Mellitus (2018) and controlled hypertension.
+                </p>
+                <p class="form-hint" style="margin:0 0 0.75rem;">Sources cited: Medical History Sections 1–3 (12 Oct 2026)</p>
+                <button type="button" class="btn btn-outline btn-sm">Edit Section Text</button>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Medications &amp; Allergies</h3>
+                  <span class="badge badge-teal">Patient Verified</span>
+                </div>
+                <p style="margin:0 0 0.75rem;">
+                  <strong>Current Medications:</strong> Metformin 500 mg OD, Amlodipine 5 mg OD, Vitamin D3 weekly.<br />
+                  <strong>Allergies:</strong> Sulfa antibiotics (rash, 2015).
+                </p>
+                <p class="form-hint" style="margin:0 0 0.75rem;">Sources cited: Prescription OCR verified 11 Oct 2026 &amp; Section 6</p>
+                <button type="button" class="btn btn-outline btn-sm">Edit Section Text</button>
+              </div>
+
+              <div class="card" style="grid-column: 1 / -1; border-left: 5px solid var(--gold);">
+                <div class="card-header">
+                  <h3 class="card-title">Recent Investigations Summary</h3>
+                  <span class="badge badge-gold">Pending Patient Review</span>
+                </div>
+                <textarea class="textarea" style="min-height:85px;">HbA1c 6.9% (14 Oct 2026, City Diagnostics). Left knee X-ray performed 02 Sep 2026; original scan and radiologist report attached without automated interpretation.</textarea>
+                <div style="margin-top:0.75rem;display:flex;justify-content:flex-end;gap:0.6rem;">
+                  <button type="button" class="btn btn-outline btn-sm">Discard Draft Edit</button>
+                  <button type="button" class="btn btn-primary btn-sm">Mark Section as Verified</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 12: MY MEDICAL REPORTS -->
+          <div class="portal-page" data-screen="patient-reports">
+            <div class="stack">
+              <div class="demo-banner" style="margin-bottom:0;">
+                <strong>Downloaded PDF Privacy Notice:</strong> Online share links can be revoked anytime, but once a PDF report is downloaded and saved offline, that downloaded copy cannot be remotely revoked.
+              </div>
+
+              <div class="grid-2">
+                <div class="card">
+                  <div class="card-header">
+                    <div>
+                      <h2 class="card-title">Generated Medical Reports</h2>
+                      <p class="card-subtitle">Structured printable PDF packets</p>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead><tr><th>Report Name</th><th>Status</th><th>Action</th></tr></thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Pre-Consultation Summary v2</strong><br /><span class="form-hint">14 Oct 2026 &bull; 4 Pages</span></td>
+                          <td><span class="badge badge-teal">Ready</span></td>
+                          <td><button type="button" class="btn btn-primary btn-sm">Download PDF</button></td>
+                        </tr>
+                        <tr>
+                          <td><strong>Full History + Timeline Packet</strong><br /><span class="form-hint">05 Oct 2026 &bull; 9 Pages</span></td>
+                          <td><span class="badge badge-navy">Archived</span></td>
+                          <td><button type="button" class="btn btn-outline btn-sm">Print View</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="card" style="background:var(--bg);">
+                  <div class="card-header">
+                    <h2 class="card-title">Printable Report Sheet Preview</h2>
+                    <span class="badge badge-navy">A4 Format</span>
+                  </div>
+                  <div class="card" style="padding:1.15rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:0.65rem;margin-bottom:0.75rem;">
+                      <img src="assets/aarogya-logo.svg" alt="Aarogya" width="135" />
+                      <div style="text-align:right;font-size:0.78rem;color:var(--text-muted);">Patient-Verified Summary<br />14 Oct 2026</div>
+                    </div>
+                    <p style="margin:0 0 0.4rem;font-size:0.86rem;"><strong>Patient:</strong> Meera Nair (62F) &bull; <strong>ID:</strong> ARG-P-1042</p>
+                    <p style="margin:0 0 0.4rem;font-size:0.86rem;"><strong>Chief Complaint:</strong> Left knee pain &amp; stiffness (3 weeks)</p>
+                    <p style="margin:0;font-size:0.86rem;"><strong>Allergies:</strong> Sulfa antibiotics &bull; <strong>Medications:</strong> Metformin 500mg, Amlodipine 5mg</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 13: SECURE RECORD SHARING -->
+          <div class="portal-page" data-screen="patient-sharing">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Create Secure Share Link &amp; QR Code</h2>
+                    <p class="card-subtitle">Choose exactly what the doctor can see and for how long</p>
+                  </div>
+                </div>
+                <div class="stack" style="gap:0.9rem;">
+                  <div>
+                    <p class="form-label" style="margin:0 0 0.4rem;">1. Select Records to Include</p>
+                    <label style="display:block;margin-bottom:0.3rem;"><input type="checkbox" checked /> Structured 9-Section Medical History</label>
+                    <label style="display:block;margin-bottom:0.3rem;"><input type="checkbox" checked /> Verified AI Pre-Consultation Summary</label>
+                    <label style="display:block;margin-bottom:0.3rem;"><input type="checkbox" checked /> Lab Reports &amp; Prescriptions (2026)</label>
+                    <label style="display:block;"><input type="checkbox" /> Original High-Resolution Diagnostic Scans</label>
+                  </div>
+
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="share-exp">2. Link Expiry</label>
+                      <select id="share-exp" class="select">
+                        <option selected>24 Hours</option>
+                        <option>7 Days</option>
+                        <option>1 Hour (Single Visit)</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="share-perm">3. Access Permission</label>
+                      <select id="share-perm" class="select">
+                        <option selected>View Only (No PDF Download)</option>
+                        <option>View &amp; Download PDF</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-primary">Generate Share Link &amp; QR (Preview)</button>
+                </div>
+              </div>
+
+              <div class="qr-box">
+                <span class="badge badge-teal" style="margin-bottom:0.75rem;">Active Share Preview &bull; Expires in 18h</span>
+                <h3 style="margin:0 0 0.75rem;color:var(--navy);">Doctor Scan QR Code</h3>
+                <!-- Crisp SVG QR code visual placeholder -->
+                <svg viewBox="0 0 120 120" width="148" height="148" style="margin:0 auto 0.85rem;border:1px solid var(--border);padding:8px;border-radius:12px;" role="img" aria-label="Sample QR code preview">
+                  <rect width="120" height="120" fill="#FFFFFF" />
+                  <rect x="8" y="8" width="32" height="32" fill="none" stroke="#102C46" stroke-width="6" />
+                  <rect x="18" y="18" width="12" height="12" fill="#102C46" />
+                  <rect x="80" y="8" width="32" height="32" fill="none" stroke="#102C46" stroke-width="6" />
+                  <rect x="90" y="18" width="12" height="12" fill="#102C46" />
+                  <rect x="8" y="80" width="32" height="32" fill="none" stroke="#102C46" stroke-width="6" />
+                  <rect x="18" y="90" width="12" height="12" fill="#102C46" />
+                  <rect x="50" y="14" width="8" height="8" fill="#159E91" /><rect x="62" y="22" width="8" height="14" fill="#102C46" />
+                  <rect x="48" y="48" width="24" height="24" rx="4" fill="#159E91" />
+                  <rect x="14" y="54" width="16" height="8" fill="#102C46" /><rect x="86" y="52" width="18" height="8" fill="#102C46" />
+                  <rect x="52" y="84" width="14" height="10" fill="#102C46" /><rect x="78" y="82" width="12" height="16" fill="#C9A44C" />
+                  <rect x="96" y="96" width="14" height="14" fill="#102C46" />
+                </svg>
+                <input class="input" readonly value="https://aarogya.example/share/ARG-8K29-DEMO" style="text-align:center;font-size:0.86rem;margin-bottom:0.85rem;" />
+                <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" data-go-screen="external-shared-report">Preview External Doctor View</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm">Revoke Link Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 14: CONSENT AND PRIVACY SETTINGS -->
+          <div class="portal-page" data-screen="patient-consent">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Consent &amp; Privacy Controls</h2>
+                    <p class="card-subtitle">Manage permissions, revocation defaults, and transparency</p>
+                  </div>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <strong>Require Explicit Confirmation Before Sharing</strong>
+                    <div class="form-hint">No external doctor or clinic can view records without your active link or consent.</div>
+                  </div>
+                  <button type="button" class="switch-pill" aria-checked="true" aria-label="Require Explicit Confirmation"></button>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <strong>Allow Account-Free External Doctor Links</strong>
+                    <div class="form-hint">Lets consulting doctors view time-limited shared reports without an Aarogya account.</div>
+                  </div>
+                  <button type="button" class="switch-pill" aria-checked="true" aria-label="Allow External Doctor Links"></button>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <strong>Log Every Record View &amp; PDF Export</strong>
+                    <div class="form-hint">Maintain an access log visible in your account.</div>
+                  </div>
+                  <button type="button" class="switch-pill" aria-checked="true" aria-label="Log Every View"></button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Platform Safety &amp; Interoperability Notes</h2>
+                </div>
+                <div class="stack" style="gap:0.85rem;">
+                  <div class="demo-banner" style="margin:0;">
+                    <strong>Hospital / ABDM Interoperability:</strong> Aarogya structures records cleanly for future standards-based exchange, and does not claim active ABDM or live hospital EHR integration in this prototype.
+                  </div>
+                  <div class="card" style="background:var(--bg);box-shadow:none;">
+                    <strong>Recent Consent Audit Snapshot</strong>
+                    <p class="form-hint" style="margin:0.35rem 0 0;">&bull; 14 Oct 2026: Created 24h link for Dr. Arvind Kulkarni (View Only)<br />&bull; 01 Oct 2026: Revoked expired September link</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 15: DOCTOR LOGIN
+       ====================================================================== -->
+  <section class="screen-view" data-screen="doctor-login">
+    <div class="auth-page">
+      <div class="auth-shell">
+        <aside class="auth-aside auth-aside-doctor">
+          <div>
+            <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="210" height="59" />
+            <h1>Aarogya Clinician Portal</h1>
+            <p>Review structured, patient-verified medical histories, chronological diagnostic timelines, and original imaging records before or during consultations.</p>
+            <ul class="auth-aside-list">
+              <li>Role-based clinician access &amp; audit trail</li>
+              <li>Source &amp; date metadata on every clinical entry</li>
+              <li>Original scans preserved without invented AI diagnoses</li>
+            </ul>
+          </div>
+          <div class="auth-aside-footer">
+            External doctors without an Aarogya account can open a patient&rsquo;s secure share link directly.
+          </div>
+        </aside>
+
+        <div class="auth-main">
+          <div class="auth-main-header">
+            <span class="badge badge-navy">Visual Preview &bull; Clinician Auth</span>
+            <button type="button" class="text-link-btn" data-go-screen="external-shared-report">Open External Share Preview</button>
+          </div>
+
+          <h2>Doctor Login</h2>
+          <p class="auth-subtext">Sign in with your verified clinician credentials.</p>
+
+          <form class="stack" onsubmit="return false;">
+            <div class="form-field">
+              <label class="form-label" for="doc-email">Clinician Email or Registration ID</label>
+              <input id="doc-email" class="input" type="text" value="dr.arvind.kulkarni@example.org" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="doc-pass">Password</label>
+              <input id="doc-pass" class="input" type="password" value="••••••••••••" />
+            </div>
+            <button type="button" class="btn btn-navy btn-lg" data-go-screen="doctor-dashboard">
+              Preview Doctor Dashboard &rarr;
+            </button>
+          </form>
+
+          <div class="auth-links-row">
+            <button type="button" class="text-link-btn" data-go-screen="patient-login">Switch to Patient Login</button>
+            <span class="form-hint">Clinician onboarding planned in Phase 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREENS 16–21: DOCTOR PORTAL SHELL (Consistent Sidebar + Topbar)
+       ====================================================================== -->
+  <section class="screen-view" id="doctor-portal-shell" data-portal-group="doctor">
+    <div class="portal-shell">
+      <aside class="portal-sidebar portal-sidebar-doctor" aria-label="Doctor Portal Navigation">
+        <div class="sidebar-brand">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+          <span class="sidebar-role-tag">Doctor</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <span class="sidebar-section-label">Clinical Workspace</span>
+          <button type="button" class="sidebar-link" data-go-screen="doctor-dashboard"><span>Doctor Dashboard</span><span>16</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="doctor-records"><span>Patient Records</span><span>17</span></button>
+
+          <span class="sidebar-section-label">Active Patient Review</span>
+          <button type="button" class="sidebar-link" data-go-screen="doctor-history-review"><span>History &amp; AI Review</span><span>18</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="doctor-diagnostic-viewer"><span>Diagnostic Viewer</span><span>19</span></button>
+          <button type="button" class="sidebar-link" data-go-screen="doctor-notes"><span>Notes &amp; Verification</span><span>20</span></button>
+
+          <span class="sidebar-section-label">Compliance</span>
+          <button type="button" class="sidebar-link" data-go-screen="doctor-access-history"><span>Access History</span><span>21</span></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>Clinician Safeguard</strong><br />
+          Only patient-authorised records are visible. All views are logged.<br /><br />
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;" data-go-screen="doctor-login">Sign Out (Preview)</button>
+        </div>
+      </aside>
+
+      <div class="portal-main">
+        <div class="portal-topbar">
+          <div class="topbar-left">
+            <div>
+              <h1 class="topbar-title" id="doctor-topbar-title">Doctor Dashboard</h1>
+              <p class="topbar-subtitle" id="doctor-topbar-subtitle">Dr. Arvind Kulkarni, MD (General Medicine) &bull; Fictional Preview</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <div class="notif-chip">
+              <span class="notif-dot" aria-hidden="true"></span>
+              <span>3 Patient Summaries Ready</span>
+            </div>
+            <div class="profile-chip">
+              <span class="avatar-circle avatar-circle-navy">AK</span>
+              <span class="profile-meta">
+                <span class="profile-name">Dr. Arvind Kulkarni</span>
+                <span class="profile-id">Reg: MMC-2014-XXXX (Demo)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal-content">
+          <div class="demo-banner">
+            <strong>Doctor Portal Visual Preview:</strong> Fictional patient cases and review tools shown for UI approval prior to backend development.
+          </div>
+
+          <!-- SCREEN 16: DOCTOR DASHBOARD -->
+          <div class="portal-page" data-screen="doctor-dashboard">
+            <div class="grid-4" style="margin-bottom:1.35rem;">
+              <div class="kpi-card">
+                <p class="kpi-label">Authorised Patients</p>
+                <p class="kpi-value">12</p>
+                <p class="kpi-note">Active consent grants</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Pending Verification</p>
+                <p class="kpi-value">3 Cases</p>
+                <p class="kpi-note">Awaiting clinician sign-off</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">New Diagnostic Scans</p>
+                <p class="kpi-value">5 Files</p>
+                <p class="kpi-note">Originals + reports linked</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Logged Reviews Today</p>
+                <p class="kpi-value">7</p>
+                <p class="kpi-note">Audit trail compliant</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Consultation Review Queue (Fictional)</h2>
+                  <p class="card-subtitle">Patients who have authorised pre-consultation access</p>
+                </div>
+                <button type="button" class="btn btn-navy btn-sm" data-go-screen="doctor-records">View All Records</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Patient</th><th>Primary Complaint</th><th>Consent Window</th><th>Summary Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Meera Nair (62F)</strong><br /><span class="form-hint">ARG-P-1042</span></td>
+                      <td>Left knee pain (3 weeks)</td>
+                      <td><span class="badge badge-teal">18h remaining</span></td>
+                      <td><span class="badge badge-gold">Awaiting Clinician Review</span></td>
+                      <td><button type="button" class="btn btn-primary btn-sm" data-go-screen="doctor-history-review">Open Case</button></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Suresh Verma (54M)</strong><br /><span class="form-hint">ARG-P-1088</span></td>
+                      <td>Annual hypertension follow-up</td>
+                      <td><span class="badge badge-teal">5 days remaining</span></td>
+                      <td><span class="badge badge-teal">Verified</span></td>
+                      <td><button type="button" class="btn btn-outline btn-sm" data-go-screen="doctor-history-review">Review</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 17: PATIENT RECORDS -->
+          <div class="portal-page" data-screen="doctor-records">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Authorised Patient Records Directory</h2>
+                  <p class="card-subtitle">Only patients with active consent appear in this list</p>
+                </div>
+                <input class="input" style="max-width:260px;min-height:40px;" placeholder="Search patient name or ID..." aria-label="Search patient records" />
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Patient Name / ID</th><th>Age / Sex</th><th>Records Available</th><th>Permissions</th><th>Last Updated</th><th>Actions</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Meera Nair</strong><br /><span class="form-hint">ARG-P-1042</span></td>
+                      <td>62 / F</td>
+                      <td>9-Section History, 6 Docs, 4 Scans</td>
+                      <td><span class="badge badge-navy">View Only</span></td>
+                      <td>14 Oct 2026</td>
+                      <td>
+                        <div style="display:flex;gap:0.4rem;">
+                          <button type="button" class="btn btn-primary btn-sm" data-go-screen="doctor-history-review">History</button>
+                          <button type="button" class="btn btn-outline btn-sm" data-go-screen="doctor-diagnostic-viewer">Scans</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Suresh Verma</strong><br /><span class="form-hint">ARG-P-1088</span></td>
+                      <td>54 / M</td>
+                      <td>9-Section History, 3 Docs, 2 Scans</td>
+                      <td><span class="badge badge-teal">View &amp; PDF</span></td>
+                      <td>12 Oct 2026</td>
+                      <td><button type="button" class="btn btn-outline btn-sm" data-go-screen="doctor-history-review">History</button></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Ananya Deshmukh</strong><br /><span class="form-hint">ARG-P-1105</span></td>
+                      <td>38 / F</td>
+                      <td>9-Section History, 2 Docs</td>
+                      <td><span class="badge badge-teal">View &amp; PDF</span></td>
+                      <td>09 Oct 2026</td>
+                      <td><button type="button" class="btn btn-outline btn-sm" data-go-screen="doctor-history-review">History</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 18: PATIENT MEDICAL HISTORY REVIEW -->
+          <div class="portal-page" data-screen="doctor-history-review">
+            <div class="card" style="margin-bottom:1.25rem;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Patient Case Review: Meera Nair (62F &bull; ARG-P-1042)</h2>
+                  <p class="card-subtitle">Structured 9-section clinical history paired with source-cited AI summary</p>
+                </div>
+                <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" data-go-screen="doctor-diagnostic-viewer">View Scans (4)</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-go-screen="doctor-notes">Add Doctor Note &amp; Verify</button>
+                </div>
+              </div>
+              <div class="badge badge-danger">Allergy Alert: Sulfa antibiotics (skin rash, 2015)</div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:0.85rem;">AI-Assisted Pre-Consultation Brief</h3>
+                <p style="margin:0 0 0.75rem;">62-year-old female presenting with 3 weeks of left knee pain aggravated by stairs. History of T2DM (2018) and controlled hypertension. Current HbA1c 6.9% (14 Oct 2026).</p>
+                <p class="form-hint" style="margin:0;">Every statement links back to patient-verified history and OCR-reviewed reports. No unverified inferences included.</p>
+              </div>
+
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:0.85rem;">Nine Clinical Sections Breakdown</h3>
+                <div class="stack" style="gap:0.6rem;font-size:0.9rem;">
+                  <div><strong>1. Presenting Complaints:</strong> Left knee pain &amp; stiffness (3 wks) <span class="badge badge-teal">Verified</span></div>
+                  <div><strong>2. History of Present Illness:</strong> Gradual onset, worse evenings <span class="badge badge-teal">Verified</span></div>
+                  <div><strong>3. Past Medical History:</strong> T2DM (2018), Hypertension <span class="badge badge-teal">Verified</span></div>
+                  <div><strong>4. Past Surgical History:</strong> Right cataract (2022) <span class="badge badge-teal">Verified</span></div>
+                  <div><strong>5. Drug History:</strong> Metformin 500mg OD, Amlodipine 5mg OD <span class="badge badge-teal">Verified</span></div>
+                  <div><strong>6. Allergy History:</strong> Sulfa antibiotics <span class="badge badge-danger">Allergy</span></div>
+                  <div><strong>7. Family History:</strong> Father cardiac history: <em>Information unavailable</em> <span class="badge badge-gold">Gap Noted</span></div>
+                  <div><strong>8. Personal History:</strong> Vegetarian, walks 15 min/day <span class="badge badge-navy">Draft</span></div>
+                  <div><strong>9. Review of Systems:</strong> Pending clinician check <span class="badge badge-navy">Pending</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 19: DIAGNOSTIC RECORDS VIEWER -->
+          <div class="portal-page" data-screen="doctor-diagnostic-viewer">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Original Diagnostic Scan Viewer</h2>
+                    <p class="card-subtitle">Meera Nair &bull; Left Knee X-Ray (02 Sep 2026)</p>
+                  </div>
+                  <span class="badge badge-navy">No Automated AI Diagnosis</span>
+                </div>
+                <div class="scan-frame" style="min-height:340px;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+                    <span>STUDY: LEFT KNEE AP/LAT</span>
+                    <span>ORIGINAL PRESERVED (18.4 MB)</span>
+                  </div>
+                  <div class="scan-frame-visual">
+                    <div style="text-align:center;">
+                      <svg viewBox="0 0 120 80" width="150" height="100" fill="none" stroke="#85C7BE" stroke-width="1.6" style="margin:0 auto 0.5rem;">
+                        <rect x="8" y="8" width="104" height="64" rx="6" stroke-opacity="0.5" />
+                        <path d="M50 18 C52 34, 48 38, 60 40 C72 38, 68 34, 70 18" />
+                        <path d="M48 62 C50 48, 54 45, 60 45 C66 45, 70 48, 72 62" />
+                      </svg>
+                      <div>Clinical Image Display Area (Visual Demo)</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-primary">Zoom / Contrast (Demo)</button>
+                    <button type="button" class="btn btn-sm btn-outline" style="background:transparent;color:#fff;border-color:#4B6B88;">Download Original File</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Linked Diagnostic Reports &amp; Metadata</h2>
+                    <p class="card-subtitle">Scan dates, report dates, and attached PDFs</p>
+                  </div>
+                </div>
+                <div class="stack">
+                  <div class="card" style="background:var(--bg);box-shadow:none;">
+                    <strong>Left Knee X-Ray Radiologist Report</strong>
+                    <p class="form-hint" style="margin:0.25rem 0 0.6rem;">Scan Date: 02 Sep 2026 &bull; Report Date: 03 Sep 2026 &bull; City Imaging</p>
+                    <p style="margin:0;font-size:0.9rem;">Radiologist summary attached as original PDF. Aarogya preserves source findings verbatim for clinical review.</p>
+                  </div>
+                  <div class="card" style="background:var(--bg);box-shadow:none;">
+                    <strong>Other Patient Investigations</strong>
+                    <p class="form-hint" style="margin:0.25rem 0 0;">&bull; HbA1c Lab Report (14 Oct 2026)<br />&bull; 12-Lead ECG (19 Jun 2026)<br />&bull; Ultrasound Abdomen (11 Jan 2026)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 20: DOCTOR NOTES AND VERIFICATION -->
+          <div class="portal-page" data-screen="doctor-notes">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Clinician Consultation Notes</h2>
+                    <p class="card-subtitle">Patient: Meera Nair (ARG-P-1042) &bull; Reviewing Dr. Arvind Kulkarni</p>
+                  </div>
+                </div>
+                <form class="stack" onsubmit="return false;">
+                  <div class="form-field">
+                    <label class="form-label" for="doc-note-text">Clinical Assessment &amp; Verified Observations</label>
+                    <textarea id="doc-note-text" class="textarea" style="min-height:150px;">Reviewed 9-section pre-consultation history and 14 Oct HbA1c (6.9%). Confirmed Sulfa drug allergy verbally with patient. Family cardiac history remains unavailable.</textarea>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="doc-plan-text">Next Steps / Follow-up Note</label>
+                    <textarea id="doc-plan-text" class="textarea">Physical knee examination during today&rsquo;s consultation; review current physiotherapy exercises.</textarea>
+                  </div>
+                  <button type="button" class="btn btn-primary">Save Clinician Verification (Preview)</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Verification Checklist</h2>
+                </div>
+                <div class="stack" style="gap:0.75rem;">
+                  <label style="display:flex;gap:0.55rem;align-items:center;"><input type="checkbox" checked /> Confirmed presenting complaints with patient</label>
+                  <label style="display:flex;gap:0.55rem;align-items:center;"><input type="checkbox" checked /> Verified active medications and dosages</label>
+                  <label style="display:flex;gap:0.55rem;align-items:center;"><input type="checkbox" checked /> Confirmed allergy alerts (Sulfa drugs)</label>
+                  <label style="display:flex;gap:0.55rem;align-items:center;"><input type="checkbox" /> Reviewed original knee X-ray PDF report</label>
+                </div>
+                <div class="demo-banner" style="margin-top:1.25rem;margin-bottom:0;">
+                  Verification stamps are intended to record clinician review date and author in the audit log once backend storage is built.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 21: ACCESS HISTORY -->
+          <div class="portal-page" data-screen="doctor-access-history">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Clinician Record Access History</h2>
+                  <p class="card-subtitle">Transparent audit log of every authorised record view</p>
+                </div>
+                <span class="badge badge-teal">Audit Logging Enabled</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Timestamp</th><th>Patient</th><th>Action Performed</th><th>Access Channel</th><th>Consent Ref</th></tr></thead>
+                  <tbody>
+                    <tr><td>15 Dec 2026, 18:10</td><td>Meera Nair (ARG-P-1042)</td><td>Viewed 9-Section History &amp; AI Brief</td><td>Doctor Portal</td><td><span class="badge badge-teal">Active (18h left)</span></td></tr>
+                    <tr><td>15 Dec 2026, 18:12</td><td>Meera Nair (ARG-P-1042)</td><td>Opened Left Knee X-Ray Viewer</td><td>Doctor Portal</td><td><span class="badge badge-teal">Active (18h left)</span></td></tr>
+                    <tr><td>14 Dec 2026, 11:40</td><td>Suresh Verma (ARG-P-1088)</td><td>Saved Doctor Verification Note</td><td>Doctor Portal</td><td><span class="badge badge-teal">Active (5d left)</span></td></tr>
+                    <tr><td>10 Dec 2026, 09:22</td><td>Raghav Rao (ARG-P-0971)</td><td>Viewed Shared Report Link</td><td>External Share Link</td><td><span class="badge badge-navy">Expired</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 22: EXTERNAL DOCTOR ACCESS — SECURE SHARED MEDICAL REPORT PAGE
+       ====================================================================== -->
+  <section class="screen-view" data-screen="external-shared-report">
+    <div class="external-shell">
+      <div class="demo-banner">
+        <strong>External Doctor Account-Free View (Visual Preview):</strong> This page demonstrates how a consulting doctor without an Aarogya account sees a patient-authorised report according to the patient&rsquo;s exact permissions.
+      </div>
+
+      <div class="external-header">
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <img src="assets/aarogya-logo.svg" alt="Aarogya" width="175" />
+          <div>
+            <h1 style="margin:0;font-size:1.35rem;color:var(--navy);">Authorised Shared Medical Report</h1>
+            <p style="margin:0.15rem 0 0;font-size:0.9rem;color:var(--text-muted);">Shared by <strong>Meera Nair (62F)</strong> &bull; Token: ARG-8K29-DEMO</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+          <span class="badge badge-teal">Link Expires in 18 Hours</span>
+          <span class="badge badge-gold">Permission: View Only (PDF Download Disabled)</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Patient-Verified Medical Summary</h2>
+            <span class="badge badge-teal">Verified 14 Oct 2026</span>
+          </div>
+          <p style="margin:0 0 0.75rem;">
+            <strong>Presenting Complaint:</strong> Left knee pain and stiffness for 3 weeks, worse climbing stairs.<br />
+            <strong>Past Medical History:</strong> Type 2 Diabetes Mellitus (2018), controlled Hypertension.<br />
+            <strong>Medications:</strong> Metformin 500 mg OD, Amlodipine 5 mg OD, Vitamin D3 weekly.<br />
+            <strong>Allergies:</strong> <span style="color:var(--danger-text);font-weight:700;">Sulfa antibiotics (rash, 2015)</span><br />
+            <strong>Family History:</strong> Father&rsquo;s cardiac history marked <em>Information unavailable</em>.
+          </p>
+          <p class="form-hint" style="margin:0;">Summary contains only patient-provided and verified extracted records. Not a clinical diagnosis.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Authorised Diagnostic &amp; Lab Attachments</h2>
+            <span class="badge badge-navy">Read-Only Preview</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Record</th><th>Date</th><th>Access</th></tr></thead>
+              <tbody>
+                <tr><td>HbA1c Blood Lab Report</td><td>14 Oct 2026</td><td><button type="button" class="btn btn-outline btn-sm">View Report</button></td></tr>
+                <tr><td>Cardiology Prescription</td><td>18 Sep 2026</td><td><button type="button" class="btn btn-outline btn-sm">View Rx</button></td></tr>
+                <tr><td>Left Knee X-Ray PDF</td><td>03 Sep 2026</td><td><button type="button" class="btn btn-outline btn-sm">View PDF</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="form-hint" style="margin:0.75rem 0 0;">Original high-resolution DICOM scans were not included in this link per patient settings.</p>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+        <div class="form-hint" style="margin:0;">
+          Every view of this link is recorded in the patient&rsquo;s access history. The patient can revoke access at any time.
+        </div>
+        <button type="button" class="btn btn-navy btn-sm" data-go-screen="patient-sharing">Back to Patient Sharing Settings</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="design-preview.js"></script>
+</body>
+</html>

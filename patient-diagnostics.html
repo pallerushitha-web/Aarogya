@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic Records Centre — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="diagnostics">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Original Scans Preserved</strong><br />Large imaging stored separately from PDFs.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">Diagnostic Records Centre</h1>
+            <p class="topbar-subtitle">Upload, edit metadata &amp; organise X-rays, CT, MRI, ultrasound, ECG &amp; lab tests</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>Diagnostic Records Notice:</strong> Large imaging archives (MRI, CT, PET) are handled separately from ordinary PDFs without automated scan diagnosis. Pre-loaded entries are fictional demonstration records; actual backend storage is not connected yet.
+        </div>
+
+        <div id="diag-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <div class="stack">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Add Diagnostic Investigation</h2>
+                  <p class="card-subtitle">Supports imaging files, PDFs &amp; associated reports</p>
+                </div>
+                <span class="badge badge-navy">Originals Preserved</span>
+              </div>
+
+              <form id="diagnostic-form" class="form-grid" novalidate>
+                <div class="form-field">
+                  <label class="form-label" for="diag-type">Investigation Type *</label>
+                  <select id="diag-type" class="select">
+                    <option value="X-Ray" selected>X-Ray</option>
+                    <option value="CT Scan">CT Scan</option>
+                    <option value="MRI">MRI</option>
+                    <option value="Ultrasound">Ultrasound</option>
+                    <option value="ECG">ECG</option>
+                    <option value="Echocardiogram">Echocardiogram</option>
+                    <option value="PET Scan">PET Scan</option>
+                    <option value="Mammogram">Mammogram</option>
+                    <option value="Pathology Report">Pathology Report</option>
+                    <option value="Blood Test Report">Blood Test Report</option>
+                    <option value="Other Investigation">Other Investigation</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="diag-part">Body Part or Area Examined *</label>
+                  <input id="diag-part" class="input" type="text" placeholder="e.g. Left Knee / Brain / Chest" required />
+                  <span id="diag-part-error" class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="diag-scan-date">Scan / Investigation Date *</label>
+                  <input id="diag-scan-date" class="input" type="date" value="2026-10-14" required />
+                  <span id="diag-scan-error" class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="diag-report-date">Report Date</label>
+                  <input id="diag-report-date" class="input" type="date" value="2026-10-14" />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="diag-hospital">Hospital or Diagnostic Centre *</label>
+                  <input id="diag-hospital" class="input" type="text" placeholder="e.g. City Imaging Centre" required />
+                  <span id="diag-hospital-error" class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="diag-referring-doctor">Referring Doctor (Optional)</label>
+                  <input id="diag-referring-doctor" class="input" type="text" placeholder="e.g. Dr. Arvind Kulkarni" />
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label class="form-label" for="diag-findings">Radiologist or Laboratory Findings (When Available)</label>
+                  <textarea id="diag-findings" class="textarea" style="min-height:85px;" placeholder="Enter key findings verbatim from the report (optional)..."></textarea>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label class="form-label" for="diag-file-input">Original Scan or Investigation File (JPG, PNG, WebP, PDF, DICOM/ZIP)</label>
+                  <input id="diag-file-input" class="input" style="padding-top:0.5rem;" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,.pdf,.dcm,.zip" />
+                  <span id="diag-selected-file" class="form-hint">No scan or investigation file chosen yet.</span>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label class="form-label" for="diag-report-file-input">Associated PDF Report (Optional)</label>
+                  <input id="diag-report-file-input" class="input" style="padding-top:0.5rem;" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                  <span id="diag-report-selected-file" class="form-hint">Optional: attach associated PDF radiologist/lab report.</span>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <button type="submit" class="btn btn-primary btn-lg">Save Diagnostic Record (Preview)</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Instant Scan Preview</h2>
+                    <p class="card-subtitle" id="diag-preview-meta">Select an image file on the left to preview it here</p>
+                  </div>
+                  <a href="patient-imaging-viewer.html" class="btn btn-navy btn-sm">Open Full Image Viewer &rarr;</a>
+                </div>
+
+                <div class="scan-frame">
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+                    <span>DIAGNOSTIC PREVIEW FRAME</span>
+                    <span>NO AUTOMATED DIAGNOSIS</span>
+                  </div>
+                  <div class="scan-frame-visual" id="diag-preview-visual">
+                    <img src="assets/demo-xray-knee.svg" alt="Fictional Demonstration Left Knee X-Ray" />
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;font-size:0.8rem;">
+                    <span>Showing fictional demo scan until a new image is chosen</span>
+                    <a href="patient-imaging-viewer.html" class="btn btn-primary btn-sm">Zoom &amp; Navigate Scans</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header" style="margin-bottom:0.5rem;">
+                  <h2 class="card-title">Complete Report Integration</h2>
+                </div>
+                <p class="form-hint" style="margin:0 0 0.85rem;">
+                  Every record saved here feeds directly into your chronological Investigation Timeline and My Complete Medical Report.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                  <a href="patient-complete-report.html" class="btn btn-primary btn-sm">Open Complete Medical Report</a>
+                  <a href="patient-timeline.html" class="btn btn-outline btn-sm">Investigation Timeline</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">All Diagnostic Investigations</h2>
+                <p class="card-subtitle">Filter, search, sort chronologically, edit metadata, or open in the Imaging Viewer</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+                <input id="diag-search" class="input" style="width:190px;min-height:38px;font-size:0.86rem;" placeholder="Search body part, centre..." aria-label="Search diagnostic records" />
+                <select id="diag-filter-type" class="select" style="width:auto;min-height:38px;font-size:0.86rem;" aria-label="Filter by investigation type">
+                  <option value="All">All Investigations</option>
+                  <option value="X-Ray">X-Ray</option>
+                  <option value="CT Scan">CT Scan</option>
+                  <option value="MRI">MRI</option>
+                  <option value="Ultrasound">Ultrasound</option>
+                  <option value="ECG">ECG</option>
+                  <option value="Echocardiogram">Echocardiogram</option>
+                  <option value="PET Scan">PET Scan</option>
+                  <option value="Mammogram">Mammogram</option>
+                  <option value="Pathology Report">Pathology Report</option>
+                  <option value="Blood Test Report">Blood Test Report</option>
+                  <option value="Other Investigation">Other Investigation</option>
+                </select>
+                <select id="diag-sort-order" class="select" style="width:auto;min-height:38px;font-size:0.86rem;" aria-label="Sort chronologically">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Investigation &amp; Findings</th>
+                    <th>Centre &amp; Doctor</th>
+                    <th>Dates</th>
+                    <th>Associated Report</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="diag-records-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Diagnostic Metadata Modal -->
+  <div class="modal-backdrop" id="diag-edit-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="diag-edit-title">
+      <div class="modal-header">
+        <h2 id="diag-edit-title" class="card-title">Edit Diagnostic Metadata</h2>
+        <button type="button" id="diag-edit-close" class="btn btn-outline btn-sm">&times;</button>
+      </div>
+      <form id="diag-edit-form" class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="edit-diag-type">Investigation Type</label>
+          <select id="edit-diag-type" class="select">
+            <option value="X-Ray">X-Ray</option>
+            <option value="CT Scan">CT Scan</option>
+            <option value="MRI">MRI</option>
+            <option value="Ultrasound">Ultrasound</option>
+            <option value="ECG">ECG</option>
+            <option value="Echocardiogram">Echocardiogram</option>
+            <option value="PET Scan">PET Scan</option>
+            <option value="Mammogram">Mammogram</option>
+            <option value="Pathology Report">Pathology Report</option>
+            <option value="Blood Test Report">Blood Test Report</option>
+            <option value="Other Investigation">Other Investigation</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="edit-diag-part">Body Part / Area</label>
+          <input id="edit-diag-part" class="input" type="text" required />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="edit-diag-scan-date">Scan Date</label>
+          <input id="edit-diag-scan-date" class="input" type="date" required />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="edit-diag-report-date">Report Date</label>
+          <input id="edit-diag-report-date" class="input" type="date" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="edit-diag-hospital">Hospital / Centre</label>
+          <input id="edit-diag-hospital" class="input" type="text" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="edit-diag-doctor">Referring Doctor</label>
+          <input id="edit-diag-doctor" class="input" type="text" />
+        </div>
+        <div class="form-field form-field-full">
+          <label class="form-label" for="edit-diag-assoc-report">Associated Report Filename</label>
+          <input id="edit-diag-assoc-report" class="input" type="text" />
+        </div>
+        <div class="form-field form-field-full">
+          <label class="form-label" for="edit-diag-findings">Radiologist / Laboratory Findings</label>
+          <textarea id="edit-diag-findings" class="textarea"></textarea>
+        </div>
+        <div class="form-field form-field-full" style="display:flex;flex-direction:row;justify-content:flex-end;gap:0.65rem;">
+          <button type="button" id="diag-edit-cancel" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Metadata</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinician Diagnostic Imaging Viewer — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+  <link rel="stylesheet" href="doctor-portal.css" />
+</head>
+<body data-page="doctor-imaging-viewer">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar portal-sidebar-doctor" id="portal-sidebar" aria-label="Doctor Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home"><img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" /></a>
+        <span class="sidebar-role-tag">Doctor</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Clinical Workspace</span>
+        <a href="doctor-dashboard.html" class="sidebar-link" data-nav-page="doctor-dashboard"><span>Doctor Dashboard</span></a>
+        <a href="doctor-records.html" class="sidebar-link" data-nav-page="doctor-records"><span>Patient Records</span></a>
+        <span class="sidebar-section-label">Patient Case Review</span>
+        <a href="doctor-history-review.html" class="sidebar-link" data-nav-page="doctor-history-review"><span>Medical History Review</span></a>
+        <a href="doctor-imaging-viewer.html" class="sidebar-link" data-nav-page="doctor-imaging-viewer"><span>Diagnostic Imaging Viewer</span></a>
+        <a href="doctor-complete-report.html" class="sidebar-link" data-nav-page="doctor-complete-report"><span>Complete Medical Report</span></a>
+        <a href="doctor-notes.html" class="sidebar-link" data-nav-page="doctor-notes"><span>Notes &amp; Verification</span></a>
+        <span class="sidebar-section-label">Compliance</span>
+        <a href="doctor-access-history.html" class="sidebar-link" data-nav-page="doctor-access-history"><span>Access History</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Protected File Access</strong><br />Requires patient permission &amp; active consent.</div>
+        <button type="button" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;" data-doctor-logout>Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">Diagnostic Imaging Viewer</h1>
+            <p class="topbar-subtitle">Authorised X-ray, CT, MRI, ultrasound, ECG &amp; report inspection</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <select id="doc-patient-switcher" class="select" style="width:auto;min-height:40px;font-size:0.86rem;" aria-label="Switch authorised patient"></select>
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <button type="button" id="doctor-profile-trigger" class="profile-chip" style="cursor:pointer;">
+            <span class="avatar-circle avatar-circle-navy" id="topbar-doctor-avatar">AK</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-doctor-name">Dr. Arvind Kulkarni</span>
+              <span class="profile-id" id="topbar-doctor-reg">Reg: MMC-2014-8421</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>Clinical Imaging Safeguard:</strong> Original scans are served only through authenticated, consent-checked routes. Aarogya does not interpret or diagnose medical images automatically.
+        </div>
+
+        <div id="doc-viewer-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <div class="viewer-layout">
+          <div class="viewer-stage">
+            <div class="viewer-toolbar">
+              <div><strong id="viewer-scan-title">Loading Scan...</strong></div>
+              <div class="viewer-controls-group">
+                <button type="button" id="viewer-prev-btn" class="viewer-btn">&larr; Prev</button>
+                <button type="button" id="viewer-next-btn" class="viewer-btn">Next &rarr;</button>
+                <button type="button" id="viewer-zoom-out" class="viewer-btn">&minus; Zoom Out</button>
+                <span id="viewer-zoom-level" style="font-size:0.85rem;font-weight:700;padding-inline:0.35rem;">100%</span>
+                <button type="button" id="viewer-zoom-in" class="viewer-btn">+ Zoom In</button>
+                <button type="button" id="viewer-zoom-reset" class="viewer-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="viewer-canvas" id="viewer-canvas" tabindex="0"></div>
+            <div class="viewer-thumbs" id="viewer-thumbs"></div>
+          </div>
+
+          <aside class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Investigation Details</h2>
+                <p class="card-subtitle">Dates, hospital &amp; permissions</p>
+              </div>
+              <span class="badge badge-navy">Authenticated Route</span>
+            </div>
+
+            <dl id="viewer-details-list" class="stack" style="gap:0.55rem;margin:0 0 1.15rem;font-size:0.9rem;"></dl>
+
+            <div class="stack" style="gap:0.65rem;">
+              <button type="button" id="viewer-open-report-btn" class="btn btn-primary">Open Associated Report</button>
+              <button type="button" id="viewer-download-original-btn" class="btn btn-outline">Access Original Scan File</button>
+              <a href="doctor-history-review.html" class="btn btn-navy">Back to History Review</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Associated Report Modal -->
+  <div class="modal-backdrop" id="viewer-report-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="viewer-report-title">
+      <div class="modal-header">
+        <h2 id="viewer-report-title" class="card-title">Associated Radiology / Lab Report</h2>
+        <button type="button" id="viewer-report-close" class="btn btn-outline btn-sm">&times;</button>
+      </div>
+      <div id="viewer-report-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="doctor-profile-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dp-modal-title">
+      <div class="modal-header">
+        <h2 id="dp-modal-title" class="card-title">Clinician Profile</h2>
+        <button type="button" id="doctor-profile-close" class="btn btn-outline btn-sm">&times;</button>
+      </div>
+      <div class="stack" style="gap:0.6rem;margin-bottom:1.15rem;">
+        <div><strong>Name:</strong> <span id="dp-name"></span></div>
+        <div><strong>Email:</strong> <span id="dp-email"></span></div>
+        <div><strong>Specialty:</strong> <span id="dp-spec"></span></div>
+        <div><strong>Registration No.:</strong> <span id="dp-reg"></span></div>
+      </div>
+      <button type="button" class="btn btn-danger-outline" data-doctor-logout>Sign Out of Doctor Portal</button>
+    </div>
+  </div>
+
+  <script src="doctor-portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Medical History (9 Sections) — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="history">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Save Progress Anytime</strong><br />Supports unknown or skipped answers.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">My Medical History</h1>
+            <p class="topbar-subtitle">Guided 9-section clinical history with progress saving</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>Progress Saved Locally:</strong> Your answers across all 9 clinical sections save in your browser and update your Dashboard &amp; Summary Review immediately (backend database not connected yet).
+        </div>
+
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div class="card-header" style="margin-bottom:0.4rem;">
+            <div>
+              <h2 class="card-title">Nine-Section Medical History Progress</h2>
+              <p class="card-subtitle">Click any section to view or edit it in any order</p>
+            </div>
+            <span class="badge badge-teal" id="history-progress-badge">7 of 9 Sections Saved</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="history-progress-fill" style="width:77.8%;"></div>
+          </div>
+
+          <div class="stepper-tabs" id="history-stepper-tabs" role="tablist" aria-label="Nine clinical history sections"></div>
+        </div>
+
+        <div id="history-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="history-step-heading">1. Presenting Complaints</h2>
+              <p class="card-subtitle" id="history-step-prompt"></p>
+            </div>
+            <span class="badge badge-navy" id="history-meta-badge">Source: Patient Entry</span>
+          </div>
+
+          <div class="stack" style="gap:1rem;">
+            <div class="form-field">
+              <label class="form-label" for="history-section-textarea">Your Medical History Details</label>
+              <textarea id="history-section-textarea" class="textarea" style="min-height:140px;"></textarea>
+              <span id="history-textarea-error" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">Need to skip or unsure? Choose an honest option:</span>
+              <div class="quick-answer-row">
+                <button type="button" class="pill-choice" data-quick-answer="I don't know">I don&rsquo;t know</button>
+                <button type="button" class="pill-choice" data-quick-answer="Not applicable">Not applicable</button>
+                <button type="button" class="pill-choice" data-quick-answer="Prefer not to answer">Prefer not to answer</button>
+                <button type="button" class="pill-choice" data-quick-answer="Information unavailable">Information unavailable</button>
+              </div>
+            </div>
+
+            <div class="form-field" style="max-width:340px;">
+              <label class="form-label" for="history-source-select">Information Source (for doctor transparency)</label>
+              <select id="history-source-select" class="select">
+                <option value="Patient Entry">Patient Entry</option>
+                <option value="Family / Caregiver Assisted">Family / Caregiver Assisted</option>
+                <option value="Clinic Staff Assisted">Clinic Staff Assisted</option>
+                <option value="Voice Transcript (Edited)">Voice Transcript (Edited)</option>
+                <option value="Uploaded Document">Uploaded Document</option>
+              </select>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;padding-top:1rem;border-top:1px solid var(--border);">
+              <button type="button" class="btn btn-outline" id="history-prev-btn">&larr; Previous Section</button>
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                <button type="button" class="btn btn-outline" id="history-save-btn">Save Progress</button>
+                <button type="button" class="btn btn-primary" id="history-next-btn">Save &amp; Next Section &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

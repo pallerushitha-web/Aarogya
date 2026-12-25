@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Browser Preview State</strong><br />Changes save locally in this browser only.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+        <a href="index.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.2);background:transparent;color:#D7E7F3;">Landing Page</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">Patient Dashboard</h1>
+            <p class="topbar-subtitle">Overview of your medical history, documents &amp; sharing status</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip">
+            <span class="notif-dot" aria-hidden="true"></span>
+            <span id="topbar-notif-text">1 OCR review pending</span>
+          </a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>Frontend Prototype Notice:</strong> This Patient Portal runs locally in your browser with fictional demonstration data. Authentication, OCR, AI, voice recognition, and external sharing are not connected to a backend server yet.
+        </div>
+
+        <section class="welcome-banner" aria-labelledby="dash-greeting">
+          <div>
+            <h2 id="dash-greeting">Namaste, Meera Nair</h2>
+            <p id="dash-summary-line">Your medical history is 7 of 9 sections saved. Complete the remaining sections at your own pace.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            <a href="patient-complete-report.html" class="btn btn-primary">My Complete Medical Report</a>
+            <a href="patient-diagnostics.html" class="btn btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.4);">Diagnostic Records</a>
+            <a href="patient-history.html" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3);">Continue History</a>
+          </div>
+        </section>
+
+        <div class="emergency-strip" role="note">
+          <strong>Emergency Care Guidance:</strong> Aarogya does not provide medical diagnosis or emergency care. If you experience chest pain, sudden breathing difficulty, confusion, or severe symptoms, please call emergency services or visit the nearest hospital immediately.
+        </div>
+
+        <div class="grid-4" style="margin-bottom:1.35rem;">
+          <div class="kpi-card">
+            <p class="kpi-label">Medical History Progress</p>
+            <p class="kpi-value" id="kpi-history-progress">7 / 9</p>
+            <p class="kpi-note" id="kpi-history-note">2 sections remaining</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Medical Documents</p>
+            <p class="kpi-value" id="kpi-docs-count">2 Files</p>
+            <p class="kpi-note" id="kpi-docs-note">1 OCR text needs review</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Diagnostic Records</p>
+            <p class="kpi-value" id="kpi-diag-count">2 Records</p>
+            <p class="kpi-note">Originals tracked separately</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Active Share Links</p>
+            <p class="kpi-value" id="kpi-share-count">1 Link</p>
+            <p class="kpi-note">Demo preview mode</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Easy Next Steps</h2>
+                <p class="card-subtitle">Large, accessible shortcuts to prepare for your appointment</p>
+              </div>
+            </div>
+            <div class="stack" style="gap:0.75rem;">
+              <a href="patient-complete-report.html" class="btn btn-primary" style="justify-content:space-between;">
+                <span>Open My Complete Medical Report (PDF Ready)</span><span>&rarr;</span>
+              </a>
+              <a href="patient-diagnostics.html" class="btn btn-outline" style="justify-content:space-between;">
+                <span>Diagnostic Records Centre (X-Ray, CT, MRI, Lab)</span><span>&rarr;</span>
+              </a>
+              <a href="patient-imaging-viewer.html" class="btn btn-outline" style="justify-content:space-between;">
+                <span>Medical Image Viewer (Zoom &amp; Navigate Scans)</span><span>&rarr;</span>
+              </a>
+              <a href="patient-voice.html" class="btn btn-outline" style="justify-content:space-between;">
+                <span>Voice-Assisted Case Taking (Editable Transcript)</span><span>&rarr;</span>
+              </a>
+              <a href="patient-documents.html" class="btn btn-outline" style="justify-content:space-between;">
+                <span>Upload Prescription or Lab Report</span><span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Records &amp; Pending Checks</h2>
+                <p class="card-subtitle">Source &amp; date shown for every entry</p>
+              </div>
+              <a href="patient-timeline.html" class="btn btn-outline btn-sm">Investigation Timeline</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Record</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody id="dash-activity-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:1.25rem;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Latest X-Ray, CT &amp; MRI Records</h2>
+                <p class="card-subtitle">Click to inspect scans in the Imaging Viewer</p>
+              </div>
+              <a href="patient-diagnostics.html" class="btn btn-outline btn-sm">All Scans</a>
+            </div>
+            <div id="dash-latest-imaging" class="stack" style="gap:0.75rem;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Laboratory &amp; Clinical Reports</h2>
+                <p class="card-subtitle">Blood tests, ECGs, prescriptions &amp; discharge summaries</p>
+              </div>
+              <a href="patient-complete-report.html" class="btn btn-outline btn-sm">Complete Report</a>
+            </div>
+            <div id="dash-latest-reports" class="stack" style="gap:0.75rem;"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

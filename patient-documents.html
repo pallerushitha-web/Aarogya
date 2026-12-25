@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Documents Upload — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="documents">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>OCR Verification</strong><br />Review extracted text to fix errors.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">Medical Documents Upload</h1>
+            <p class="topbar-subtitle">Prescriptions, laboratory reports &amp; discharge summaries</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>File Selection Preview:</strong> You can select real files from your device to preview file metadata and duplicate checks, and edit sample OCR text. Actual server upload and automated OCR processing are not connected yet.
+        </div>
+
+        <div id="doc-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Select Medical Document(s)</h2>
+                <p class="card-subtitle">Prescriptions, lab reports, and discharge summaries (PDF, JPG, PNG)</p>
+              </div>
+              <span class="badge badge-teal">Duplicate Check Active</span>
+            </div>
+
+            <div class="grid-2">
+              <div id="doc-dropzone" class="upload-dropzone">
+                <p style="margin:0 0 0.45rem;font-weight:700;color:var(--navy);font-size:1.05rem;">Drag &amp; Drop Files Here</p>
+                <p class="form-hint" style="margin:0 0 1rem;">Or choose one or more files from your computer or phone</p>
+                <label class="btn btn-primary" for="doc-file-input">Choose Document File(s)</label>
+                <input id="doc-file-input" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" class="sr-only" />
+                <div id="doc-selected-files" class="form-hint" style="margin-top:0.9rem;text-align:left;"></div>
+              </div>
+
+              <div class="stack" style="gap:0.85rem;">
+                <div class="form-field">
+                  <label class="form-label" for="doc-category">Document Category</label>
+                  <select id="doc-category" class="select">
+                    <option value="Laboratory Report" selected>Laboratory Report</option>
+                    <option value="Prescription">Prescription</option>
+                    <option value="Discharge Summary">Discharge Summary</option>
+                    <option value="Other Clinical Document">Other Clinical Document</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="doc-date">Document Date *</label>
+                  <input id="doc-date" class="input" type="date" value="2026-10-14" required />
+                  <span id="doc-date-error" class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div id="doc-duplicate-warning" class="feedback-banner is-warning" style="margin:0;display:none;">
+                  <strong>Possible Duplicate Detected:</strong> A file with the same name is already listed below. Confirm before adding if this is intentional.
+                </div>
+
+                <button type="button" id="doc-add-btn" class="btn btn-primary btn-lg">Add Selected Document(s) to Preview List</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Document List &amp; OCR Text Verification</h2>
+                <p class="card-subtitle">Review and correct text before it appears in your summary</p>
+              </div>
+            </div>
+
+            <div id="doc-list-container" class="grid-2"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

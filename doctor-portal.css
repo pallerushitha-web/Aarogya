@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Aarogya — Phase 3: Doctor Portal Stylesheet Overrides
+   Builds on patient-portal.css tokens with Deep Navy clinical styling
+   matching the approved design-preview.html Doctor Portal screens (15–21).
+   ========================================================================== */
+
+.auth-aside-doctor {
+  background: linear-gradient(160deg, var(--navy-dark) 0%, #163C5E 100%);
+}
+
+.portal-sidebar-doctor {
+  background-color: var(--navy-dark);
+}
+
+.avatar-circle-navy {
+  background-color: var(--navy);
+  color: var(--gold);
+}
+
+.clinical-alert-bar {
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-left: 5px solid #B83232;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  color: var(--danger-text);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.review-section-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.05rem;
+}
+
+.review-section-card.is-missing {
+  background-color: var(--gold-soft);
+  border-color: rgba(201, 164, 76, 0.65);
+}
+
+.review-section-card.is-flagged {
+  background-color: #FFF6F4;
+  border-color: #E8A69C;
+}
+
+.doc-patient-banner {
+  background: linear-gradient(125deg, var(--navy-dark) 0%, #184266 100%);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.doc-patient-banner h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+}
+
+.doc-patient-banner p {
+  margin: 0;
+  color: #D2E3F1;
+  font-size: 0.9rem;
+}
+
+.permission-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}

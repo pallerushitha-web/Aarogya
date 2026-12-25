@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aarogya — AI-Assisted Patient Case-Taking and Digital Medical History Management Platform. Your Health. Your History. Your Care." />
+  <title>Aarogya — Your Health. Your History. Your Care.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Emergency & Prototype Transparency Bar -->
+  <div class="top-notice" role="region" aria-label="Platform status and emergency guidance">
+    <div class="container top-notice-inner">
+      <p class="notice-emergency">
+        <span class="notice-badge notice-badge-alert">Medical Guidance</span>
+        Aarogya does not provide medical diagnosis or emergency care. For urgent or life-threatening symptoms, please seek immediate medical attention.
+      </p>
+      <p class="notice-status">
+        <span class="notice-badge notice-badge-phase">Phase 1 Active</span>
+        Landing Page Foundation &bull; Demonstration preview uses fictional data
+      </p>
+    </div>
+  </div>
+
+  <!-- Primary Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="Aarogya Home">
+        <img src="assets/aarogya-logo.svg" alt="Aarogya — Digital Health History" class="brand-logo" width="210" height="59" />
+      </a>
+
+      <nav class="main-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-utilities" aria-label="Accessibility and language controls">
+          <div class="lang-control">
+            <label for="language-select" class="sr-only">Language preference</label>
+            <select id="language-select" class="lang-select" aria-label="Language preference">
+              <option value="en" selected>English</option>
+              <option value="hi-planned" disabled>Hindi (Planned)</option>
+              <option value="ta-planned" disabled>Tamil (Planned)</option>
+              <option value="mr-planned" disabled>Marathi (Planned)</option>
+            </select>
+          </div>
+          <button
+            type="button"
+            id="text-size-toggle"
+            class="btn-utility"
+            aria-pressed="false"
+            title="Switch between standard and larger readable text size"
+          >
+            A+ Larger Text
+          </button>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline btn-sm" data-portal-trigger="doctor">Doctor Portal</button>
+          <button type="button" class="btn btn-primary btn-sm" data-portal-trigger="patient">Get Started</button>
+        </div>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow-pill">
+            <img src="assets/aarogya-icon.svg" alt="" class="eyebrow-icon" width="20" height="20" aria-hidden="true" />
+            AI-Assisted Patient Case-Taking &amp; Digital Medical History Management Platform
+          </p>
+
+          <h1 id="hero-heading" class="hero-title">Your Health. Your History. Your Care.</h1>
+
+          <p class="hero-description">
+            Aarogya helps patients and families independently record their medical history, organise prescriptions and diagnostic scans, and prepare clear, accurate summaries for doctors before every consultation.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-lg" data-portal-trigger="patient">
+              Get Started
+              <span class="btn-subtext">Patient Portal (Phase 2)</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" data-portal-trigger="doctor">
+              Doctor Portal
+              <span class="btn-subtext">Clinician Access (Planned)</span>
+            </button>
+          </div>
+
+          <ul class="hero-assurances" aria-label="Core platform commitments">
+            <li>Designed for elderly patients &amp; first-time digital users</li>
+            <li>Patient-verified summaries with consent &amp; expiry controls</li>
+            <li>Original diagnostic scans preserved safely</li>
+          </ul>
+        </div>
+
+        <!-- Fictional Demonstration Preview Card -->
+        <aside class="hero-preview" aria-label="Fictional demonstration preview of a structured medical summary">
+          <div class="preview-card">
+            <div class="preview-header">
+              <div>
+                <span class="preview-tag">Fictional Demonstration Preview</span>
+                <h2 class="preview-title">Pre-Consultation Summary</h2>
+              </div>
+              <img src="assets/aarogya-icon.svg" alt="Aarogya emblem" class="preview-emblem" width="44" height="44" />
+            </div>
+
+            <div class="preview-patient-row">
+              <div>
+                <p class="preview-label">Demonstration Patient</p>
+                <p class="preview-value">Meera Nair, Age 62 (Fictional)</p>
+              </div>
+              <span class="status-pill status-pill-teal">Consent: 24h Link</span>
+            </div>
+
+            <div class="preview-sections">
+              <div class="preview-block">
+                <p class="preview-block-title">Structured Medical History (9 Sections)</p>
+                <ul class="preview-checklist">
+                  <li><span class="check-dot check-done" aria-hidden="true"></span> Presenting complaints &amp; illness timeline recorded</li>
+                  <li><span class="check-dot check-done" aria-hidden="true"></span> Drug &amp; allergy history verified by patient</li>
+                  <li><span class="check-dot check-neutral" aria-hidden="true"></span> Family history: marked &ldquo;Information unavailable&rdquo;</li>
+                </ul>
+              </div>
+
+              <div class="preview-block">
+                <p class="preview-block-title">Diagnostic Timeline Snapshot (Fictional)</p>
+                <div class="preview-timeline-item">
+                  <span class="timeline-date">14 Oct 2026</span>
+                  <span class="timeline-text">HbA1c Lab Report &bull; Source: Patient Upload (OCR Reviewed)</span>
+                </div>
+                <div class="preview-timeline-item">
+                  <span class="timeline-date">02 Sep 2026</span>
+                  <span class="timeline-text">Knee X-Ray &bull; Original scan preserved separately</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="preview-footnote">
+              Illustrative preview only. Interactive history entry, uploads, and sharing are planned for upcoming portal pages.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-light" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">About Aarogya</p>
+          <h2 id="about-heading" class="section-title">Clear Medical Histories for Better Consultations</h2>
+          <p class="section-subtitle">
+            Clinic visits are often short, and carrying loose papers, faded prescriptions, and heavy scan files makes it easy to miss vital details. Aarogya brings everything together calmly and respectfully.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="info-card">
+            <h3>Built for Every Patient</h3>
+            <p>
+              Large buttons, plain-language prompts, and generous spacing help elderly patients and those with limited digital experience participate comfortably &mdash; whether using their own phone or a shared family or clinic computer.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Nine Clinical History Sections</h3>
+            <p>
+              History collection follows a clear, doctor-friendly clinical structure covering presenting complaints, present illness, past medical and surgical history, medications, allergies, family and personal history, and review of systems.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Honest About Gaps &amp; Accuracy</h3>
+            <p>
+              Patients can always choose &ldquo;I don&rsquo;t know&rdquo;, &ldquo;Not applicable&rdquo;, or &ldquo;Information unavailable&rdquo;. Every entry displays its source and date, and summaries rely strictly on verified information.
+            </p>
+          </article>
+        </div>
+
+        <!-- 9 Clinical Sections Overview Strip -->
+        <div class="clinical-strip" aria-label="Planned nine medical history sections">
+          <div class="clinical-strip-header">
+            <h3>Planned Nine-Section Digital Medical History Structure</h3>
+            <span class="status-badge status-planned">Planned in Patient Portal</span>
+          </div>
+          <ol class="clinical-list">
+            <li>Presenting Complaints</li>
+            <li>History of Present Illness</li>
+            <li>Past Medical History</li>
+            <li>Past Surgical History</li>
+            <li>Drug History</li>
+            <li>Allergy History</li>
+            <li>Family History</li>
+            <li>Personal History</li>
+            <li>Review of Systems</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Platform Capabilities</p>
+          <h2 id="features-heading" class="section-title">Designed Around Real Healthcare Needs</h2>
+          <p class="section-subtitle">
+            Each capability below reflects the complete Aarogya roadmap. Currently, only this landing page and its accessibility controls are live; patient and doctor workflows will be built progressively.
+          </p>
+          <div class="implementation-legend" role="note" aria-label="Implementation status key">
+            <span class="legend-item"><span class="status-badge status-live">Implemented Now</span> Landing page, brand identity &amp; accessibility layout</span>
+            <span class="legend-item"><span class="status-badge status-planned">Planned Module</span> Upcoming Patient, Doctor &amp; External Share portals</span>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                  <rect x="9" y="3" width="6" height="4" rx="1" />
+                  <path d="M9 12h6M9 16h4" />
+                </svg>
+              </div>
+              <span class="status-badge status-planned">Planned Module</span>
+            </div>
+            <h3>Digital Medical History</h3>
+            <p>
+              Guided manual entry across nine structured clinical sections, with source and date tracking plus clear options for unknown or unavailable details.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2" width="6" height="11" rx="3" />
+                  <path d="M5 10a7 7 0 0 0 14 0" />
+                  <path d="M12 17v5M8 22h8" />
+                </svg>
+              </div>
+              <span class="status-badge status-planned">Planned Module</span>
+            </div>
+            <h3>Voice-Assisted Case Taking</h3>
+            <p>
+              Speak naturally in guided steps, with editable transcripts, manual entry fallback for speech errors, and multilingual language planning.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="M12 18v-6M9 15l3-3 3 3" />
+                </svg>
+              </div>
+              <span class="status-badge status-planned">Planned Module</span>
+            </div>
+            <h3>Medical Document Upload</h3>
+            <p>
+              Store prescriptions, lab reports, and discharge summaries with duplicate file alerts, OCR text extraction, and patient review to fix OCR mistakes.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 14" />
+                </svg>
+              </div>
+              <span class="status-badge status-planned">Planned Module</span>
+            </div>
+            <h3>Diagnostic Records Timeline</h3>
+            <p>
+              Organise MRI, CT, X-ray, ultrasound, and ECG investigations chronologically, keeping large original scans separate from lightweight PDF previews.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16M4 12h10M4 18h7" />
+                  <circle cx="18" cy="16" r="3" />
+                  <path d="M20.2 18.2 22 20" />
+                </svg>
+              </div>
+              <span class="status-badge status-planned">Planned Module</span>
+            </div>
+            <h3>AI-Assisted Medical Summary</h3>
+            <p>
+              Compiles strictly patient-provided and verified extracted facts into structured, printable PDF summaries &mdash; reviewed and corrected by you before sharing.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM19 14v7M14 19h7" />
+                </svg>
+              </div>
+              <span class="status-badge status-planned">Planned Module</span>
+            </div>
+            <h3>Secure Record Sharing</h3>
+            <p>
+              Share authorised records via unique expiring links and QR codes, with instant revocation, access logs, and account-free external doctor access.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-soft" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">How It Works</p>
+          <h2 id="how-heading" class="section-title">Four Calm Steps From Home to Consultation</h2>
+          <p class="section-subtitle">
+            Planned end-to-end workflow for patients, caregivers, clinic staff, and reviewing doctors.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>Record Your History</h3>
+            <p>
+              Enter details manually or with voice guidance at your own pace. Draft saving is planned for low-connectivity areas and shared devices.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>Upload Reports &amp; Scans</h3>
+            <p>
+              Add prescriptions, laboratory reports, and diagnostic imaging. Duplicate warnings and OCR text verification help keep files tidy and accurate.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3>Review Your Summary</h3>
+            <p>
+              Check your structured medical summary and make corrections anytime. Nothing is treated as final without your review.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">04</span>
+            <h3>Share With Your Doctor</h3>
+            <p>
+              Generate a unique link or QR code with chosen permissions and expiry, or print a structured PDF report for your in-person appointment.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Privacy and Security Section -->
+    <section class="section" id="privacy" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Privacy &amp; Safety Commitments</p>
+          <h2 id="privacy-heading" class="section-title">Trustworthy Care Starts With Clear Boundaries</h2>
+          <p class="section-subtitle">
+            Healthcare data deserves transparent rules, respectful consent, and honest communication about what software should and should not do.
+          </p>
+        </div>
+
+        <div class="privacy-grid">
+          <article class="privacy-card">
+            <h3>Consent, Expiry &amp; Access History</h3>
+            <p>
+              Patients control which sections and files are shared. Planned share links include expiry times, instant revocation, and an audit trail showing when records were viewed.
+            </p>
+          </article>
+
+          <article class="privacy-card">
+            <h3>Downloaded PDF Privacy Notice</h3>
+            <p>
+              While online share links can be expired or revoked at any time, Aarogya clearly reminds users that once a PDF copy is downloaded by a recipient, that offline file cannot be remotely revoked.
+            </p>
+          </article>
+
+          <article class="privacy-card">
+            <h3>No Invented Interpretations or Diagnoses</h3>
+            <p>
+              AI summaries are designed to organise only patient-provided or verified extracted facts. Original diagnostic scans are preserved intact without automated clinical interpretation.
+            </p>
+          </article>
+
+          <article class="privacy-card">
+            <h3>Prepared for Interoperability, Honest Today</h3>
+            <p>
+              Data models are being structured for future standards-based healthcare exchange, without making false claims of live ABDM or external hospital EHR integration today.
+            </p>
+          </article>
+        </div>
+
+        <div class="safety-callout" role="note" aria-label="Emergency care and shared computer guidance">
+          <div class="safety-callout-item">
+            <strong>Emergency Symptoms:</strong>
+            If you or someone with you has severe chest pain, difficulty breathing, sudden weakness, heavy bleeding, or confusion, stop using the website and seek emergency medical care immediately.
+          </div>
+          <div class="safety-callout-item">
+            <strong>Shared Computers &amp; Assisted Entry:</strong>
+            Future login flows will include clear sign-out reminders and staff-assisted workflows for patients without a personal smartphone.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Prototype Roadmap Section -->
+    <section class="section section-light" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <p class="section-kicker">Contact &amp; Project Status</p>
+          <h2 id="contact-heading" class="section-title-sm">Connect With the Aarogya Prototype Team</h2>
+          <p class="contact-intro">
+            This Phase 1 release establishes the public landing page and design foundation. No user accounts, clinical records, or backend services are active yet.
+          </p>
+
+          <dl class="contact-details">
+            <div>
+              <dt>Project Inquiry Email (Demonstration)</dt>
+              <dd class="copy-row">
+                <span id="contact-email">care.prototype@aarogya-health.example</span>
+                <button type="button" id="copy-email-btn" class="btn-utility">Copy Email</button>
+              </dd>
+            </div>
+            <div>
+              <dt>Planned Technology Stack</dt>
+              <dd>HTML, CSS, JavaScript frontend &bull; Python, FastAPI &amp; SQLite backend (upcoming phase)</dd>
+            </div>
+            <div>
+              <dt>Supported Access Model</dt>
+              <dd>Patient Portal, Doctor Portal &amp; Account-Free Authorised External Doctor View (Planned)</dd>
+            </div>
+          </dl>
+          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+
+        <aside class="roadmap-card" aria-label="Progressive development roadmap">
+          <h3>Progressive Platform Roadmap</h3>
+          <ul class="roadmap-list">
+            <li class="roadmap-done">
+              <span class="status-badge status-live">Phase 1 &bull; Current</span>
+              <div>
+                <strong>Landing Page Foundation</strong>
+                <p>Brand identity, accessible layout, feature overview, privacy commitments, and navigation.</p>
+              </div>
+            </li>
+            <li>
+              <span class="status-badge status-planned">Phase 2 &bull; Next</span>
+              <div>
+                <strong>Patient Registration, Login &amp; Dashboard</strong>
+                <p>Account onboarding, nine-section medical history entry, and voice-assisted drafting UI.</p>
+              </div>
+            </li>
+            <li>
+              <span class="status-badge status-planned">Phase 3 &bull; Planned</span>
+              <div>
+                <strong>Documents, Timeline, AI Summary &amp; Sharing</strong>
+                <p>Upload workflows, OCR correction, diagnostic timeline, PDF export, QR sharing, and consent controls.</p>
+              </div>
+            </li>
+            <li>
+              <span class="status-badge status-planned">Phase 4 &bull; Planned</span>
+              <div>
+                <strong>Doctor Portal, External View &amp; FastAPI Backend</strong>
+                <p>Authorised doctor review, verification notes, access logs, and persistent Python/SQLite storage.</p>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/aarogya-logo-light.svg" alt="Aarogya — Digital Health History" class="footer-logo" width="220" height="62" />
+        <p class="footer-tagline">Your Health. Your History. Your Care.</p>
+        <p class="footer-note">
+          AI-Assisted Patient Case-Taking and Digital Medical History Management Platform. Phase 1 Frontend Foundation &mdash; fictional demonstration data only.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Aarogya</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#privacy">Privacy &amp; Security</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Upcoming Portals</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-portal-trigger="patient">Get Started (Patient Flow)</button></li>
+          <li><button type="button" class="footer-link-btn" data-portal-trigger="doctor">Doctor Portal (Clinician Flow)</button></li>
+        </ul>
+        <p class="footer-disclaimer">
+          Not for emergency medical care. No live hospital or ABDM integration is claimed in this prototype.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> Aarogya Healthcare Prototype. All demonstration content is fictional.</p>
+        <a href="#top" class="back-to-top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Honest Portal Flow Preview Modal (No fake login) -->
+  <div class="modal-backdrop" id="portal-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <div class="modal-header">
+        <div class="modal-brand-row">
+          <img src="assets/aarogya-icon.svg" alt="" width="36" height="36" aria-hidden="true" />
+          <span class="status-badge status-planned" id="modal-badge">Planned Module</span>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <h2 id="modal-title" class="modal-title">Portal Module Planned</h2>
+      <p id="modal-desc" class="modal-desc"></p>
+
+      <div class="modal-details" id="modal-details"></div>
+
+      <div class="modal-actions">
+        <a href="#features" class="btn btn-outline" id="modal-features-link">Review Planned Features</a>
+        <button type="button" class="btn btn-primary" id="modal-confirm-btn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

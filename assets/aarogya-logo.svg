@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96" width="340" height="96" role="img" aria-labelledby="aarogya-logo-title aarogya-logo-desc">
+  <title id="aarogya-logo-title">Aarogya Logo</title>
+  <desc id="aarogya-logo-desc">Aarogya brand mark with doctor-patient connection, lotus, Ashoka Chakra detail, medical pulse symbolism, and wordmark.</desc>
+  <defs>
+    <linearGradient id="lotusTealMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#159E91" />
+      <stop offset="100%" stop-color="#0F7B70" />
+    </linearGradient>
+    <linearGradient id="navyCareMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#194266" />
+      <stop offset="100%" stop-color="#102C46" />
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem -->
+  <g transform="translate(4, 4) scale(0.73)">
+    <circle cx="60" cy="60" r="55" fill="#E7F5F2" stroke="#C9A44C" stroke-width="2.2" />
+    <circle cx="60" cy="60" r="49" fill="#FFFFFF" stroke="#159E91" stroke-width="1" stroke-opacity="0.25" />
+
+    <!-- Ashoka Chakra detail -->
+    <g transform="translate(60, 48)" fill="none">
+      <circle cx="0" cy="0" r="28" stroke="#C9A44C" stroke-width="1.5" stroke-opacity="0.7" />
+      <circle cx="0" cy="0" r="23" stroke="#102C46" stroke-width="0.9" stroke-opacity="0.3" />
+      <circle cx="0" cy="0" r="5" stroke="#C9A44C" stroke-width="1.2" stroke-opacity="0.7" />
+      <g stroke="#102C46" stroke-opacity="0.24" stroke-width="0.9">
+        <line x1="0" y1="-23" x2="0" y2="-6" />
+        <line x1="0" y1="6" x2="0" y2="23" />
+        <line x1="-23" y1="0" x2="-6" y2="0" />
+        <line x1="6" y1="0" x2="23" y2="0" />
+        <line x1="-16.26" y1="-16.26" x2="-4.24" y2="-4.24" />
+        <line x1="4.24" y1="4.24" x2="16.26" y2="16.26" />
+        <line x1="16.26" y1="-16.26" x2="4.24" y2="-4.24" />
+        <line x1="-4.24" y1="4.24" x2="-16.26" y2="16.26" />
+        <line x1="-8.8" y1="-21.25" x2="-2.3" y2="-5.54" />
+        <line x1="2.3" y1="5.54" x2="8.8" y2="21.25" />
+        <line x1="8.8" y1="-21.25" x2="2.3" y2="-5.54" />
+        <line x1="-2.3" y1="5.54" x2="-8.8" y2="21.25" />
+        <line x1="-21.25" y1="-8.8" x2="-5.54" y2="-2.3" />
+        <line x1="5.54" y1="2.3" x2="21.25" y2="8.8" />
+        <line x1="21.25" y1="-8.8" x2="5.54" y2="-2.3" />
+        <line x1="-5.54" y1="2.3" x2="-21.25" y2="8.8" />
+      </g>
+    </g>
+
+    <!-- Lotus petals -->
+    <path d="M60 95 C42 93, 25 82, 20 65 C34 69, 46 78, 56 91 Z" fill="#E7F5F2" stroke="#159E91" stroke-width="1.5" />
+    <path d="M60 95 C78 93, 95 82, 100 65 C86 69, 74 78, 64 91 Z" fill="#E7F5F2" stroke="#159E91" stroke-width="1.5" />
+    <path d="M60 97 C44 91, 33 78, 31 61 C44 67, 52 79, 58 93 Z" fill="url(#lotusTealMain)" />
+    <path d="M60 97 C76 91, 87 78, 89 61 C76 67, 68 79, 62 93 Z" fill="url(#lotusTealMain)" />
+    <path d="M60 100 C51 89, 49 77, 60 66 C71 77, 69 89, 60 100 Z" fill="#102C46" stroke="#C9A44C" stroke-width="1.4" />
+
+    <!-- Doctor & Patient figures -->
+    <circle cx="44" cy="39" r="5.5" fill="url(#navyCareMain)" />
+    <path d="M33 65 C33 52, 41 47, 49 49 C53 50, 57 54, 60 59" fill="none" stroke="#102C46" stroke-width="5.2" stroke-linecap="round" />
+    <path d="M40 47 C39 54, 43 58, 48 58" fill="none" stroke="#C9A44C" stroke-width="1.6" stroke-linecap="round" />
+    <circle cx="49" cy="58" r="1.7" fill="#C9A44C" />
+
+    <circle cx="76" cy="39" r="5.5" fill="url(#lotusTealMain)" />
+    <path d="M87 65 C87 52, 79 47, 71 49 C67 50, 63 54, 60 59" fill="none" stroke="#159E91" stroke-width="5.2" stroke-linecap="round" />
+
+    <!-- Medical pulse wave -->
+    <path d="M48 64 L54 64 L57.5 57.5 L62 69 L65.5 61.5 L68 64 L72 64" fill="none" stroke="#C9A44C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="108" y="48" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5" fill="#102C46">Aarogya</text>
+  <rect x="109" y="57" width="38" height="2.5" rx="1.25" fill="#C9A44C" />
+  <text x="155" y="63" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#159E91">DIGITAL HEALTH HISTORY</text>
+</svg>

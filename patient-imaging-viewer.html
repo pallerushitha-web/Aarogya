@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic Imaging Viewer — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="imaging-viewer">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Non-Diagnostic Viewer</strong><br />Displays original scan &amp; report only.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">Medical Image Viewer</h1>
+            <p class="topbar-subtitle">Inspect X-ray, CT &amp; MRI scans, zoom in/out &amp; open associated PDF reports</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>Viewer Safeguard:</strong> Original uploaded files are preserved intact. Aarogya does NOT perform automated medical image diagnosis or interpretation. Pre-loaded scans are clearly marked fictional demonstration images.
+        </div>
+
+        <div class="viewer-layout">
+          <div class="viewer-stage">
+            <div class="viewer-toolbar">
+              <div>
+                <strong id="viewer-scan-title">X-Ray — Left Knee</strong>
+              </div>
+              <div class="viewer-controls-group">
+                <button type="button" id="viewer-prev-btn" class="viewer-btn">&larr; Prev Scan</button>
+                <button type="button" id="viewer-next-btn" class="viewer-btn">Next Scan &rarr;</button>
+                <button type="button" id="viewer-zoom-out" class="viewer-btn" aria-label="Zoom out">&minus; Zoom Out</button>
+                <span id="viewer-zoom-level" style="font-size:0.85rem;font-weight:700;padding-inline:0.35rem;">100%</span>
+                <button type="button" id="viewer-zoom-in" class="viewer-btn" aria-label="Zoom in">+ Zoom In</button>
+                <button type="button" id="viewer-zoom-reset" class="viewer-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="viewer-canvas" id="viewer-canvas" tabindex="0" aria-label="Zoomable medical image preview area"></div>
+
+            <div class="viewer-thumbs" id="viewer-thumbs" aria-label="Navigate diagnostic investigations"></div>
+          </div>
+
+          <aside class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Investigation Details</h2>
+                <p class="card-subtitle">Metadata &amp; linked report</p>
+              </div>
+              <span class="badge badge-navy">Original Preserved</span>
+            </div>
+
+            <dl id="viewer-details-list" class="stack" style="gap:0.55rem;margin:0 0 1.15rem;font-size:0.9rem;"></dl>
+
+            <div class="stack" style="gap:0.65rem;">
+              <button type="button" id="viewer-open-report-btn" class="btn btn-primary">Open Associated PDF Report</button>
+              <a href="patient-diagnostics.html" class="btn btn-outline">Manage / Upload More Scans</a>
+              <a href="patient-complete-report.html" class="btn btn-navy">View in Complete Medical Report</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Associated PDF Report Modal -->
+  <div class="modal-backdrop" id="viewer-report-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="viewer-report-title">
+      <div class="modal-header">
+        <h2 id="viewer-report-title" class="card-title">Associated Diagnostic Report</h2>
+        <button type="button" id="viewer-report-close" class="btn btn-outline btn-sm">&times;</button>
+      </div>
+      <div id="viewer-report-body"></div>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

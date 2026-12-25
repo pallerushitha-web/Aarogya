@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consent and Privacy Settings — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="consent">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Your Data, Your Consent</strong><br />Transparent access controls.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">Consent and Privacy Settings</h1>
+            <p class="topbar-subtitle">Control sharing defaults, audit logging &amp; device safety</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div id="consent-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Patient Consent Preferences</h2>
+                <p class="card-subtitle">Saved locally in browser demo state</p>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Require Explicit Confirmation Before Sharing</strong>
+                <div class="form-hint">Doctors cannot access your records unless you create an active grant or link.</div>
+              </div>
+              <button type="button" class="switch-pill" data-consent-key="explicitConfirmation" aria-checked="true" aria-label="Require explicit confirmation"></button>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Allow Account-Free External Doctor Links</strong>
+                <div class="form-hint">Lets consulting doctors without an Aarogya account open time-limited shared reports.</div>
+              </div>
+              <button type="button" class="switch-pill" data-consent-key="externalDoctorLinks" aria-checked="true" aria-label="Allow external doctor links"></button>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Record Every Access &amp; Export in Audit Log</strong>
+                <div class="form-hint">Track when authorised doctors view summaries or open scans.</div>
+              </div>
+              <button type="button" class="switch-pill" data-consent-key="auditLogging" aria-checked="true" aria-label="Record access audit log"></button>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Show Shared-Computer Sign-Out Reminders</strong>
+                <div class="form-hint">Extra safety prompt for patients using clinic or family computers.</div>
+              </div>
+              <button type="button" class="switch-pill" data-consent-key="sharedComputerWarning" aria-checked="true" aria-label="Show shared computer reminders"></button>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Hospital Interoperability &amp; PDF Notices</h2>
+              </div>
+              <div class="prototype-banner" style="margin-bottom:0.85rem;">
+                <strong>Interoperability Honesty:</strong> Aarogya prepares structured records for future hospital exchange, and does not claim live ABDM or external EHR integration today.
+              </div>
+              <p class="form-hint" style="margin:0;">
+                <strong>Downloaded PDF Reminder:</strong> Online share links can be revoked immediately, whereas downloaded PDFs saved on another device cannot be remotely revoked.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Recent Consent &amp; Access Activity (Demo)</h2>
+                <button type="button" id="reset-demo-state-btn" class="btn btn-outline btn-sm">Reset Demo Data</button>
+              </div>
+              <ul id="consent-audit-list" style="margin:0;padding-left:1.2rem;display:grid;gap:0.45rem;font-size:0.9rem;"></ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>

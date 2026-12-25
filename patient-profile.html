@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Aarogya</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aarogya-icon.svg" />
+  <link rel="stylesheet" href="patient-portal.css" />
+</head>
+<body data-page="profile">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Patient Portal Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" aria-label="Aarogya Home">
+          <img src="assets/aarogya-logo-light.svg" alt="Aarogya" width="165" height="46" />
+        </a>
+        <span class="sidebar-role-tag">Patient</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Overview</span>
+        <a href="patient-dashboard.html" class="sidebar-link" data-nav-page="dashboard"><span>Dashboard</span></a>
+        <a href="patient-profile.html" class="sidebar-link" data-nav-page="profile"><span>My Profile</span></a>
+        <span class="sidebar-section-label">Case Taking &amp; Records</span>
+        <a href="patient-history.html" class="sidebar-link" data-nav-page="history"><span>My Medical History</span></a>
+        <a href="patient-voice.html" class="sidebar-link" data-nav-page="voice"><span>Voice Case Taking</span></a>
+        <a href="patient-documents.html" class="sidebar-link" data-nav-page="documents"><span>Medical Documents</span></a>
+        <a href="patient-diagnostics.html" class="sidebar-link" data-nav-page="diagnostics"><span>Diagnostic Records</span></a>
+        <a href="patient-imaging-viewer.html" class="sidebar-link" data-nav-page="imaging-viewer"><span>Imaging Viewer</span></a>
+        <a href="patient-timeline.html" class="sidebar-link" data-nav-page="timeline"><span>Investigation Timeline</span></a>
+        <span class="sidebar-section-label">Summaries &amp; Privacy</span>
+        <a href="patient-ai-summary.html" class="sidebar-link" data-nav-page="ai-summary"><span>AI Summary Review</span></a>
+        <a href="patient-complete-report.html" class="sidebar-link" data-nav-page="complete-report"><span>Complete Medical Report</span></a>
+        <a href="patient-reports.html" class="sidebar-link" data-nav-page="reports"><span>My Medical Reports</span></a>
+        <a href="patient-sharing.html" class="sidebar-link" data-nav-page="sharing"><span>Secure Sharing</span></a>
+        <a href="patient-consent.html" class="sidebar-link" data-nav-page="consent"><span>Consent &amp; Privacy</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>Browser Preview State</strong><br />Changes save locally in this browser only.</div>
+        <a href="patient-login.html" class="btn btn-outline btn-sm" style="width:100%;border-color:rgba(255,255,255,0.3);background:transparent;color:#fff;">Sign Out (Demo)</a>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">Menu</button>
+          <div>
+            <h1 class="topbar-title">My Profile</h1>
+            <p class="topbar-subtitle">Personal details, language preference &amp; accessibility settings</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="text-size-toggle" class="btn btn-outline btn-sm" aria-pressed="false">A+ Larger Text</button>
+          <a href="patient-documents.html" class="notif-chip"><span class="notif-dot" aria-hidden="true"></span><span id="topbar-notif-text">1 OCR review pending</span></a>
+          <a href="patient-profile.html" class="profile-chip">
+            <span class="avatar-circle" id="topbar-patient-avatar">MN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="topbar-patient-name">Meera Nair (Demo)</span>
+              <span class="profile-id" id="topbar-patient-id">ID: ARG-P-1042</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="portal-content">
+        <div class="prototype-banner">
+          <strong>Local Demo Persistence:</strong> Updates here persist in your browser so you can see your name across other pages. No backend database is connected yet.
+        </div>
+
+        <div id="profile-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Personal Information</h2>
+                <p class="card-subtitle">Fictional patient profile details</p>
+              </div>
+              <span class="badge badge-teal">Demo Profile</span>
+            </div>
+
+            <form id="profile-form" class="form-grid" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="prof-name">Full Name *</label>
+                <input id="prof-name" class="input" type="text" required />
+                <span id="prof-name-error" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prof-age">Age / Date of Birth</label>
+                <input id="prof-age" class="input" type="text" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prof-gender">Gender</label>
+                <select id="prof-gender" class="select">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other / Prefer not to say">Other / Prefer not to say</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prof-blood">Blood Group</label>
+                <select id="prof-blood" class="select">
+                  <option value="O Positive (O+)">O Positive (O+)</option>
+                  <option value="A Positive (A+)">A Positive (A+)</option>
+                  <option value="B Positive (B+)">B Positive (B+)</option>
+                  <option value="AB Positive (AB+)">AB Positive (AB+)</option>
+                  <option value="I don't know">I don&rsquo;t know</option>
+                  <option value="Prefer not to answer">Prefer not to answer</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label class="form-label" for="prof-emergency">Emergency / Family Contact</label>
+                <input id="prof-emergency" class="input" type="text" />
+              </div>
+
+              <div class="form-field form-field-full">
+                <label class="form-label" for="prof-lang">Interface &amp; Case-Taking Language</label>
+                <select id="prof-lang" class="select">
+                  <option value="English">English</option>
+                  <option value="Hindi (Planned)" disabled>Hindi (Planned Multilingual Support)</option>
+                  <option value="Malayalam (Planned)" disabled>Malayalam (Planned Multilingual Support)</option>
+                  <option value="Tamil (Planned)" disabled>Tamil (Planned Multilingual Support)</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field-full">
+                <button type="submit" class="btn btn-primary btn-lg">Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Accessibility &amp; Assisted Entry</h2>
+                <p class="card-subtitle">Helpful for elderly patients and shared computers</p>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Assisted Entry Indicator</strong>
+                <div class="form-hint">Tracks whether entries were completed with family or clinic staff help.</div>
+              </div>
+              <button type="button" id="toggle-assisted" class="switch-pill" aria-checked="true" aria-label="Toggle assisted entry indicator"></button>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Auto-Save Drafts Locally</strong>
+                <div class="form-hint">Keeps medical history progress safe if internet connectivity is unreliable.</div>
+              </div>
+              <button type="button" id="toggle-offline-drafts" class="switch-pill" aria-checked="true" aria-label="Toggle local draft auto-save"></button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="patient-portal.js"></script>
+</body>
+</html>
